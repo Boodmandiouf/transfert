@@ -1696,6 +1696,8 @@ body.light-mode .tool-btn-gear-mao:hover {
 }
 .mao-action-btn,.mao-primary-btn,.mao-template-card button { border:1px solid var(--accent-color); color:var(--accent-color); background:transparent; padding:10px 13px; font:700 .72rem 'Orbitron',sans-serif; cursor:pointer; border-radius:3px; transition:.2s; }
 .mao-action-btn:hover,.mao-template-card button:hover { background:var(--accent-color); color:#fff; }
+.mao-filter-toggle.is-active { background:var(--accent-color); color:#fff; border-color:var(--accent-color); }
+.mao-filter-toggle.is-active .mao-pill { background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.4); color:#fff; }
 .mao-subnav { display:flex; flex-wrap:wrap; gap:7px; padding:10px; margin-bottom:18px; border:1px solid var(--border-color); background:var(--panel-bg); }
 .mao-global-filters { display:flex; flex-wrap:wrap; gap:8px; padding:10px; margin-bottom:14px; border:1px solid var(--border-color); background:var(--panel-bg); }
 .mao-global-filters[hidden] { display:none; }
@@ -1760,6 +1762,8 @@ body.light-mode .tool-btn-gear-mao:hover {
 
 .mao-task-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; padding:11px; background:rgba(127,127,127,.06); border:1px solid var(--border-color); border-radius:3px; }
 .mao-task-row input[type=checkbox] { accent-color:var(--accent-color); width:17px; height:17px; cursor:pointer; }
+.mao-task-leading { display:flex; align-items:center; gap:6px; }
+.mao-icon-btn:disabled { opacity:.35; cursor:not-allowed; }
 .mao-task-title { color:var(--text-primary); font-weight:700; overflow-wrap:anywhere; }
 .mao-task-row.is-done .mao-task-title { text-decoration:line-through; opacity:.55; }
 .mao-task-meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; color:var(--text-muted); font-size:.75rem; }
@@ -1907,6 +1911,9 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-cards-details[open] > summary::after { content:"−"; }
 .mao-cards-details > .mao-template-grid { padding:12px; margin:0; }
 .mao-cards-details[open] > summary { border-color:var(--accent-color); margin-bottom:10px; }
+.mao-today-details-content { padding:0 12px 12px; }
+.mao-today-details > summary small { margin-left:auto; }
+.mao-today-details > summary::after { margin-left:8px; }
 
 @media(max-width:650px) {
   .mao-subnav { display:none; }
@@ -1942,6 +1949,7 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-task-modal { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:16px; }
 .mao-task-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); }
 .mao-task-modal-card { position:relative; width:min(100%,560px); max-height:min(90vh,760px); overflow:auto; padding:20px; background:var(--panel-bg); color:var(--text-primary); border:1px solid var(--accent-color); border-radius:7px; box-shadow:0 15px 55px rgba(0,0,0,.5),0 0 22px var(--accent-glow); }
+.mao-session-modal-card { width:min(100%,720px); }
 .mao-task-modal-card .mao-panel-heading h3 { margin:0; font:700 1rem 'Orbitron',sans-serif; }
 .mao-task-modal-card label { display:flex; flex-direction:column; gap:6px; color:var(--text-muted); font-size:.8rem; }
 .mao-task-modal-card input:not([type=radio]),.mao-task-modal-card select { width:100%; min-width:0; box-sizing:border-box; padding:11px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--text-primary); border-radius:4px; font:inherit; }
@@ -2014,7 +2022,8 @@ body.light-mode .tool-btn-gear-mao:hover {
       </div>
       <div class="mao-header-actions">
         <button class="mao-action-btn mao-filter-toggle" type="button" id="maoFilterToggle" onclick="maoToggleFilters()" aria-expanded="false" aria-controls="maoGlobalFilters"><i class="fas fa-filter"></i> FILTRES <span class="mao-pill" id="maoFilterActiveCount" style="display:none">0</span></button>
-        <button class="mao-action-btn mao-session-shortcut" type="button" onclick="switchMaoView('session')"><i class="fas fa-stopwatch"></i> SESSION</button>
+        <button class="mao-action-btn mao-session-shortcut" type="button" id="maoSessionToggle" onclick="maoToggleSessionModal()" aria-expanded="false" aria-controls="maoSessionModal"><i class="fas fa-stopwatch"></i> SESSION</button>
+        <button class="mao-action-btn mao-theme-toggle" type="button" id="maoThemeToggle" onclick="maoToggleTheme()" aria-label="Changer de thème" title="Changer de thème"><i class="fas fa-sun"></i> THÈME</button>
         <button class="mao-action-btn" type="button" onclick="exportMaoData()"><i class="fas fa-file-export"></i> EXPORTER</button>
         <button class="mao-action-btn" type="button" onclick="document.getElementById('maoImportFile').click()"><i class="fas fa-file-import"></i> IMPORTER</button>
         <input id="maoImportFile" type="file" accept="application/json,.json" hidden onchange="importMaoData(event)">
@@ -2053,6 +2062,9 @@ body.light-mode .tool-btn-gear-mao:hover {
     </section>
 
     <section class="mao-view active" id="mao-view-accueil">
+      <details class="mao-cards-details mao-today-details">
+        <summary><span><i class="fas fa-sun"></i> AUJOURD’HUI</span><small id="maoTodaySummary">Chargement...</small></summary>
+        <div class="mao-today-details-content">
       <div class="mao-section-intro"><p class="mao-eyebrow">TABLEAU DE BORD // JOURNÉE</p><h3>Aujourd’hui</h3><p>Tes priorités, tes retards et tes prochaines échéances pour avancer sans te disperser.</p></div>
       <div class="mao-stats-grid">
         <article class="mao-stat-card"><span><i class="fas fa-exclamation-triangle"></i> EN RETARD</span><strong id="maoTodayOverdue">0</strong><small>Tâches avec échéance passée</small></article>
@@ -2074,6 +2086,8 @@ body.light-mode .tool-btn-gear-mao:hover {
           <div id="maoTodayDeadlines" class="mao-task-list"><p class="mao-empty">Chargement...</p></div>
         </section>
       </div>
+        </div>
+      </details>
       <div class="mao-section-intro" id="maoGeneralOverview"><p class="mao-eyebrow">VUE GÉNÉRALE</p><h3>Projets et actions</h3><p>Retrouve l’avancement de tes projets et ajoute une action rapidement.</p></div>
       <div class="mao-stats-grid mao-stats-grid-3">
         <article class="mao-stat-card"><span><i class="fas fa-folder-open"></i> PROJETS ACTIFS</span><strong id="maoStatProjects">0</strong><small>Projets non archivés</small></article>
@@ -2139,24 +2153,28 @@ body.light-mode .tool-btn-gear-mao:hover {
       <div class="mao-panel"><div class="mao-panel-heading mao-category-task-heading"><div><h3>Mes tâches de mastering</h3><small class="mao-current-project-label" id="maoCurrentProjectMastering">Projet non sélectionné</small></div><div class="mao-category-actions"><select class="mao-category-project-select" data-category-project="Mastering" aria-label="Choisir le projet pour Mastering"><option value="">Choisir un projet</option></select><button class="mao-text-btn" onclick="openMaoTaskForm('Mastering')">+ Nouvelle tâche</button></div></div><div id="maoTasksMastering" class="mao-task-list"></div></div>
     </section>
 
-    <section class="mao-view" id="mao-view-session">
-      <div class="mao-section-intro"><p class="mao-eyebrow">SESSION // FOCUS & PROGRESSION</p><h3>Mode Session</h3><p>Lance le chrono, garde un objectif simple, puis note le résultat avant de retourner à ta production.</p></div>
-      <section class="mao-panel">
-        <div class="mao-panel-heading"><div><p class="mao-eyebrow">SESSION EN COURS</p><h3 id="maoSessionHeading">Prêt à produire</h3></div><span class="mao-pill" id="maoSessionState">À démarrer</span></div>
-        <div id="maoSessionSetup" class="mao-form-grid">
-          <label>Projet<select id="maoSessionProject"><option value="">Choisir un projet</option></select></label>
-          <label class="mao-form-wide">Objectif du jour<input id="maoSessionObjective" type="text" maxlength="180" placeholder="Ex. Finaliser l'équilibre kick / basse"></label>
-        </div>
-        <div class="mao-session-timer" id="maoSessionTimer" aria-live="off">00:00:00</div>
-        <p class="mao-session-meta" id="maoSessionMeta">Choisis un projet et un objectif, puis démarre.</p>
-        <div class="mao-session-actions"><button class="mao-primary-btn" type="button" id="maoSessionStart" onclick="maoStartSession()"><i class="fas fa-play"></i> DÉMARRER UNE SESSION</button><button class="mao-action-btn" type="button" id="maoSessionFinish" onclick="maoFinishSession()" hidden><i class="fas fa-flag-checkered"></i> TERMINER LA SESSION</button></div>
-        <form id="maoSessionNoteForm" class="mao-form-grid" hidden style="margin-top:16px">
-          <label class="mao-form-wide">Ce qui a été fait<textarea id="maoSessionNotes" rows="3" placeholder="Notes rapides : avancées, décisions, prochaine action..."></textarea></label>
-          <div class="mao-session-actions mao-form-wide"><button class="mao-primary-btn" type="submit">ENREGISTRER LA SESSION</button><button class="mao-action-btn" type="button" onclick="maoDiscardSessionNote()">IGNORER</button></div>
-        </form>
+    <div class="mao-task-modal" id="maoSessionModal" hidden>
+      <div class="mao-task-modal-backdrop" onclick="maoToggleSessionModal(false)"></div>
+      <section class="mao-task-modal-card mao-session-modal-card" role="dialog" aria-modal="true" aria-labelledby="maoSessionModalTitle">
+        <div class="mao-panel-heading"><div><p class="mao-eyebrow">SESSION // FOCUS & PROGRESSION</p><h3 id="maoSessionModalTitle">Mode Session</h3></div><button type="button" class="mao-icon-btn" onclick="maoToggleSessionModal(false)" aria-label="Fermer la modale de session"><i class="fas fa-times"></i></button></div>
+        <p class="section-desc">Lance le chrono, garde un objectif simple, puis note le résultat avant de retourner à ta production.</p>
+        <section class="mao-panel">
+          <div class="mao-panel-heading"><div><p class="mao-eyebrow">SESSION EN COURS</p><h3 id="maoSessionHeading">Prêt à produire</h3></div><span class="mao-pill" id="maoSessionState">À démarrer</span></div>
+          <div id="maoSessionSetup" class="mao-form-grid">
+            <label>Projet<select id="maoSessionProject"><option value="">Choisir un projet</option></select></label>
+            <label class="mao-form-wide">Objectif du jour<input id="maoSessionObjective" type="text" maxlength="180" placeholder="Ex. Finaliser l'équilibre kick / basse"></label>
+          </div>
+          <div class="mao-session-timer" id="maoSessionTimer" aria-live="off">00:00:00</div>
+          <p class="mao-session-meta" id="maoSessionMeta">Choisis un projet et un objectif, puis démarre.</p>
+          <div class="mao-session-actions"><button class="mao-primary-btn" type="button" id="maoSessionStart" onclick="maoStartSession()"><i class="fas fa-play"></i> DÉMARRER UNE SESSION</button><button class="mao-action-btn" type="button" id="maoSessionFinish" onclick="maoFinishSession()" hidden><i class="fas fa-flag-checkered"></i> TERMINER LA SESSION</button></div>
+          <form id="maoSessionNoteForm" class="mao-form-grid" hidden style="margin-top:16px">
+            <label class="mao-form-wide">Ce qui a été fait<textarea id="maoSessionNotes" rows="3" placeholder="Notes rapides : avancées, décisions, prochaine action..."></textarea></label>
+            <div class="mao-session-actions mao-form-wide"><button class="mao-primary-btn" type="submit">ENREGISTRER LA SESSION</button><button class="mao-action-btn" type="button" onclick="maoDiscardSessionNote()">IGNORER</button></div>
+          </form>
+        </section>
+        <section class="mao-panel"><div class="mao-panel-heading"><div><p class="mao-eyebrow">HISTORIQUE</p><h3>Dernières sessions</h3></div></div><div class="mao-session-log" id="maoSessionHistory"><p class="mao-empty">Aucune session enregistrée.</p></div></section>
       </section>
-      <section class="mao-panel"><div class="mao-panel-heading"><div><p class="mao-eyebrow">HISTORIQUE</p><h3>Dernières sessions</h3></div></div><div class="mao-session-log" id="maoSessionHistory"><p class="mao-empty">Aucune session enregistrée.</p></div></section>
-    </section>
+    </div>
 
     <section class="mao-view" id="mao-view-projects">
       <div class="mao-section-intro"><p class="mao-eyebrow">04 // CATALOGUE DE PRODUCTION</p><h3>Mes projets</h3><p>Chaque morceau possède sa fiche, ses notes, son statut et sa propre liste de tâches.</p></div>
@@ -2328,7 +2346,6 @@ function switchMaoView(view) {
   document.querySelectorAll(".mao-view").forEach(panel => panel.classList.toggle("active", panel.id === "mao-view-" + view));
   if (view === "projects") maoRenderProjects();
   if (view === "accueil") { maoRenderToday(); maoRenderOverview(); }
-  if (view === "session") maoRenderSession();
   if (["composition", "mixage", "mastering"].includes(view)) maoRenderTasks(view[0].toUpperCase() + view.slice(1));
 }
 function maoProjectName(id) { return maoState.projects.find(p => p.id === id)?.name || "Projet supprimé"; }
@@ -2369,8 +2386,9 @@ function maoTaskHTML(task) {
   const nextStatus = currentStatus === "done" ? "todo" : currentStatus === "doing" ? "done" : "doing";
   const nextStatusLabel = nextStatus === "done" ? "Terminée" : nextStatus === "doing" ? "En cours" : "À faire";
   const nextStatusIcon = nextStatus === "done" ? "fa-check" : nextStatus === "doing" ? "fa-spinner" : "fa-undo";
+  const undoDisabled = task.statusHistory?.length ? "" : "disabled";
   return `<div class="mao-task-row ${task.status === "done" ? "is-done" : ""}" data-task-color="${taskColor}">
-    <input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)">
+    <div class="mao-task-leading"><button class="mao-icon-btn mao-undo-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${task.id}')" ${undoDisabled}><i class="fas fa-arrow-left"></i></button><input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)"></div>
     <div><div class="mao-task-title">${maoEscape(task.title)}</div><div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span><span class="mao-pill mao-task-color-pill">${taskColor === "turquoise" ? "Turquoise" : taskColor === "blue" ? "Bleu" : taskColor === "violet" ? "Violet" : taskColor === "amber" ? "Ambre" : "Corail"}</span>${task.dueDate ? `<span class="${maoDayDiff(task.dueDate) < 0 ? "mao-overdue-text" : ""}">Échéance : ${maoEscape(maoFormatDueDate(task.dueDate))}</span>` : ""}</div></div>
     <div class="mao-task-actions"><button class="mao-icon-btn mao-status-btn" title="Passer à : ${nextStatusLabel}" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${task.id}')"><i class="fas ${nextStatusIcon}"></i></button><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
   </div>`;
@@ -2443,6 +2461,8 @@ function maoRenderGlobalFilters() {
     badge.textContent = activeCount;
     badge.style.display = activeCount ? "inline-block" : "none";
   }
+  const filterToggle = document.getElementById("maoFilterToggle");
+  if (filterToggle) filterToggle.classList[activeCount ? "add" : "remove"]("is-active");
   const panel = document.getElementById("maoGlobalResultsPanel");
   const active = activeCount > 0;
   if (panel) panel.hidden = !active;
@@ -2598,6 +2618,8 @@ function maoRenderToday() {
   const urgent = openTasks.filter(task => ["Urgente", "Haute"].includes(task.priority)).sort(maoSortTasks);
   const dueToday = openTasks.filter(task => task.dueDate && maoDayDiff(task.dueDate) === 0).sort(maoSortTasks);
   const upcoming = openTasks.filter(task => task.dueDate && maoDayDiff(task.dueDate) >= 0).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const summary = document.getElementById("maoTodaySummary");
+  if (summary) summary.textContent = `${overdue.length} en retard · ${urgent.length} urgentes · ${dueToday.length} aujourd’hui`;
   document.getElementById("maoTodayOverdue")?.replaceChildren(document.createTextNode(overdue.length));
   document.getElementById("maoTodayUrgent")?.replaceChildren(document.createTextNode(urgent.length));
   document.getElementById("maoTodayDue")?.replaceChildren(document.createTextNode(dueToday.length));
@@ -2611,7 +2633,7 @@ function maoRenderToday() {
   }
   const session = document.getElementById("maoTodaySession");
   if (session) {
-    session.innerHTML = maoActiveSession ? `<p class="mao-focus-main">${maoEscape(maoProjectName(maoActiveSession.projectId))}</p><p>Objectif : ${maoEscape(maoActiveSession.objective)}</p><div class="mao-focus-actions"><button type="button" onclick="switchMaoView('session')"><i class="fas fa-play"></i> Ouvrir la session</button></div>` : `<p>Aucune session en cours.</p><div class="mao-focus-actions"><button type="button" onclick="switchMaoView('session')">Démarrer une session</button></div>`;
+    session.innerHTML = maoActiveSession ? `<p class="mao-focus-main">${maoEscape(maoProjectName(maoActiveSession.projectId))}</p><p>Objectif : ${maoEscape(maoActiveSession.objective)}</p><div class="mao-focus-actions"><button type="button" onclick="maoToggleSessionModal(true)"><i class="fas fa-play"></i> Ouvrir la session</button></div>` : `<p>Aucune session en cours.</p><div class="mao-focus-actions"><button type="button" onclick="maoToggleSessionModal(true)">Démarrer une session</button></div>`;
   }
   const priorityMap = new Map();
   [...overdue, ...dueToday, ...urgent].forEach(task => priorityMap.set(task.id, task));
@@ -2768,6 +2790,7 @@ function addMaoTemplate(category, templateKey) {
   maoSave(); maoRender(); alert(`${maoTemplates[templateKey].length} tâches ajoutées à ${maoProjectName(projectId)}.`);
 }
 document.addEventListener("DOMContentLoaded", () => {
+  try { if (localStorage.getItem("sanctuary_mao_theme") === "light") maoToggleTheme(true); } catch (_) {}
   document.querySelectorAll("[data-category-project]").forEach(select => select.addEventListener("change", () => {
     const id = select.value || null;
     maoState.selectedProjectId = id;
@@ -2783,7 +2806,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (maoActiveSession?.startedAt) maoStartSessionTicker();
   maoRenderSession();
   maoRenderToday();
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMaoTaskForm(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeMaoTaskForm(); maoToggleSessionModal(false); } });
   document.getElementById("maoProjectForm")?.addEventListener("submit", e => {
     e.preventDefault(); const f = e.currentTarget;
     const project = { id:maoId(), name:f.elements.name.value.trim(), status:f.elements.status.value, bpm:f.elements.bpm.value.trim(), key:f.elements.key.value.trim(), reference:f.elements.reference.value.trim(), notes:f.elements.notes.value, createdAt:new Date().toISOString() };
@@ -2851,6 +2874,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 function maoFormatDuration(ms) { const sec = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return [h,m,s].map(v => String(v).padStart(2,"0")).join(":"); }
+function maoToggleTheme(force) {
+  const light = typeof force === "boolean" ? force : !document.body.classList.contains("light-mode");
+  document.body.classList.toggle("light-mode", light);
+  try { localStorage.setItem("sanctuary_mao_theme", light ? "light" : "dark"); } catch (_) {}
+  const button = document.getElementById("maoThemeToggle");
+  if (button) button.innerHTML = `<i class="fas ${light ? "fa-moon" : "fa-sun"}"></i> THÈME`;
+}
+function maoToggleSessionModal(force) {
+  const modal = document.getElementById("maoSessionModal");
+  if (!modal) return;
+  const open = typeof force === "boolean" ? force : modal.hidden;
+  modal.hidden = !open;
+  const toggle = document.getElementById("maoSessionToggle");
+  if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) maoRenderSession();
+}
 function maoRenderSession() {
   const select = document.getElementById("maoSessionProject"); if (!select) return;
   const chosen = maoActiveSession?.projectId || select.value || maoState.selectedProjectId || "";
