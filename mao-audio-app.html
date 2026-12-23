@@ -1993,6 +1993,23 @@ body.light-mode .tool-btn-gear-mao:hover {
   .mao-task-row input[type=checkbox] { width:22px; height:22px; }
   .mao-kanban-card-actions .mao-icon-btn { min-width:44px; min-height:44px; }
 }
+.mao-panel,.mao-stat-card,.mao-template-card,.mao-project-card,.mao-focus-card,.mao-project-detail,.mao-resource-accordion { border:1px solid var(--border-color); border-radius:6px; }
+.mao-task-modal-card { border-radius:6px; }
+.mao-action-btn,.mao-primary-btn,.mao-icon-btn,.mao-day-priority-btn,.mao-tab,.mao-mobile-tab { border-radius:4px; }
+.mao-empty-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.mao-empty-actions .mao-action-btn { padding:8px 10px; font-size:.68rem; }
+.mao-notifications { position:fixed; right:16px; bottom:16px; z-index:11000; display:flex; flex-direction:column; gap:8px; max-width:min(360px,calc(100vw - 32px)); }
+.mao-toast { display:flex; align-items:center; gap:10px; padding:12px 14px; background:var(--panel-bg); color:var(--text-primary); border:1px solid var(--border-color); border-left:4px solid var(--accent-color); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+.mao-toast-success { border-left-color:#00ff66; }
+.mao-toast-error { border-left-color:#ff5364; }
+.mao-toast button { margin-left:auto; background:none; border:0; color:var(--text-muted); cursor:pointer; }
+.mao-shortcut-list p { display:flex; align-items:center; gap:10px; margin:10px 0; color:var(--text-muted); }
+.mao-shortcut-list kbd { min-width:34px; padding:4px 8px; text-align:center; border:1px solid var(--border-color); border-radius:4px; background:var(--input-bg); color:var(--text-primary); font:700 .75rem 'Rajdhani',sans-serif; }
+.mao-confirm-message { color:var(--text-muted); line-height:1.5; }
+.mao-confirm-modal-card { width:min(100%,480px); }
+@media(max-width:650px) {
+  .mao-notifications { left:12px; right:12px; bottom:90px; max-width:none; }
+}
 
 </style>
 </head>
@@ -2024,6 +2041,7 @@ body.light-mode .tool-btn-gear-mao:hover {
         <button class="mao-action-btn mao-filter-toggle" type="button" id="maoFilterToggle" onclick="maoToggleFilters()" aria-expanded="false" aria-controls="maoGlobalFilters"><i class="fas fa-filter"></i> FILTRES <span class="mao-pill" id="maoFilterActiveCount" style="display:none">0</span></button>
         <button class="mao-action-btn mao-session-shortcut" type="button" id="maoSessionToggle" onclick="maoToggleSessionModal()" aria-expanded="false" aria-controls="maoSessionModal"><i class="fas fa-stopwatch"></i> SESSION</button>
         <button class="mao-action-btn mao-theme-toggle" type="button" id="maoThemeToggle" onclick="maoToggleTheme()" aria-label="Changer de thème" title="Changer de thème"><i class="fas fa-sun"></i> THÈME</button>
+        <button class="mao-action-btn mao-help-toggle" type="button" id="maoHelpToggle" onclick="maoToggleHelp()" aria-expanded="false" aria-controls="maoHelpModal">💡 AIDE</button>
         <button class="mao-action-btn" type="button" onclick="exportMaoData()"><i class="fas fa-file-export"></i> EXPORTER</button>
         <button class="mao-action-btn" type="button" onclick="document.getElementById('maoImportFile').click()"><i class="fas fa-file-import"></i> IMPORTER</button>
         <input id="maoImportFile" type="file" accept="application/json,.json" hidden onchange="importMaoData(event)">
@@ -2100,12 +2118,12 @@ body.light-mode .tool-btn-gear-mao:hover {
       <div class="mao-main-grid">
         <section class="mao-panel">
           <div class="mao-panel-heading"><div><p class="mao-eyebrow">PRIORITÉS</p><h3>À faire ensuite</h3></div><button class="mao-text-btn" onclick="switchMaoView('projects')">Voir les projets <i class="fas fa-arrow-right"></i></button></div>
-          <div id="maoNextTasks" class="mao-task-list"><p class="mao-empty">Aucune tâche pour le moment. Crée un projet puis ajoute tes premières actions.</p></div>
+          <div id="maoNextTasks" class="mao-task-list"><div class="mao-empty">Aucune tâche pour le moment.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoOpenProjectCreator()"><i class="fas fa-folder-plus"></i> Créer un projet</button><button type="button" class="mao-action-btn" onclick="openMaoTaskForm()"><i class="fas fa-plus"></i> Ajouter une tâche</button></div></div></div>
         </section>
         <section class="mao-panel">
           <div class="mao-panel-heading mao-overview-project-heading"><div><p class="mao-eyebrow">PROJETS</p><h3>Avancement</h3></div><label class="mao-overview-project-select-wrap" for="maoOverviewProject"><span>Projet affiché</span><select id="maoOverviewProject" onchange="maoSetOverviewProject(this.value)"><option value="all">Tous les projets</option></select></label></div>
           <div id="maoOverviewProjectSummary" class="mao-overview-project-summary" aria-live="polite"></div>
-          <div id="maoProjectProgress" class="mao-project-progress"><p class="mao-empty">Aucun projet enregistré.</p></div>
+          <div id="maoProjectProgress" class="mao-project-progress"><div class="mao-empty">Aucun projet enregistré.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoOpenProjectCreator()"><i class="fas fa-folder-plus"></i> Créer un projet</button></div></div></div>
         </section>
       </div>
       <section class="mao-panel">
@@ -2172,13 +2190,13 @@ body.light-mode .tool-btn-gear-mao:hover {
             <div class="mao-session-actions mao-form-wide"><button class="mao-primary-btn" type="submit">ENREGISTRER LA SESSION</button><button class="mao-action-btn" type="button" onclick="maoDiscardSessionNote()">IGNORER</button></div>
           </form>
         </section>
-        <section class="mao-panel"><div class="mao-panel-heading"><div><p class="mao-eyebrow">HISTORIQUE</p><h3>Dernières sessions</h3></div></div><div class="mao-session-log" id="maoSessionHistory"><p class="mao-empty">Aucune session enregistrée.</p></div></section>
+        <section class="mao-panel"><div class="mao-panel-heading"><div><p class="mao-eyebrow">HISTORIQUE</p><h3>Dernières sessions</h3></div></div><div class="mao-session-log" id="maoSessionHistory"><div class="mao-empty">Aucune session enregistrée.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoToggleSessionModal(true)"><i class="fas fa-play"></i> Démarrer une session</button></div></div></div></section>
       </section>
     </div>
 
     <section class="mao-view" id="mao-view-projects">
       <div class="mao-section-intro"><p class="mao-eyebrow">04 // CATALOGUE DE PRODUCTION</p><h3>Mes projets</h3><p>Chaque morceau possède sa fiche, ses notes, son statut et sa propre liste de tâches.</p></div>
-      <details class="mao-project-create-accordion"><summary><span><i class="fas fa-folder-plus"></i> Créer un projet</span><small>Ouvrir le formulaire</small></summary>
+      <details class="mao-project-create-accordion" id="maoProjectCreateAccordion"><summary><span><i class="fas fa-folder-plus"></i> Créer un projet</span><small>Ouvrir le formulaire</small></summary>
       <form id="maoProjectForm" class="mao-panel mao-form-grid mao-project-create-form">
         <p class="mao-create-hint mao-form-wide">Configure ton morceau et prépare ses premières étapes.</p>
         <input name="name" type="text" placeholder="Nom du morceau / projet" required>
@@ -2288,6 +2306,36 @@ body.light-mode .tool-btn-gear-mao:hover {
         </form>
       </section>
     </div>
+    <div class="mao-task-modal" id="maoConfirmModal" hidden>
+      <div class="mao-task-modal-backdrop" onclick="maoToggleConfirmModal(false)"></div>
+      <section class="mao-task-modal-card mao-confirm-modal-card" role="alertdialog" aria-modal="true" aria-labelledby="maoConfirmTitle" aria-describedby="maoConfirmMessage">
+        <div class="mao-panel-heading"><div><p class="mao-eyebrow">CONFIRMATION</p><h3 id="maoConfirmTitle">Confirmer l’action</h3></div><button type="button" class="mao-icon-btn" onclick="maoToggleConfirmModal(false)" aria-label="Fermer"><i class="fas fa-times"></i></button></div>
+        <p class="mao-confirm-message" id="maoConfirmMessage"></p>
+        <div class="mao-task-modal-actions"><button type="button" class="mao-action-btn" onclick="maoToggleConfirmModal(false)">ANNULER</button><button type="button" class="mao-primary-btn" id="maoConfirmOk" onclick="maoRunConfirm()">CONFIRMER</button></div>
+      </section>
+    </div>
+    <div class="mao-task-modal" id="maoHelpModal" hidden>
+      <div class="mao-task-modal-backdrop" onclick="maoToggleHelp(false)"></div>
+      <section class="mao-task-modal-card" role="dialog" aria-modal="true" aria-labelledby="maoHelpTitle">
+        <div class="mao-panel-heading"><div><p class="mao-eyebrow">AIDE</p><h3 id="maoHelpTitle">Raccourcis clavier</h3></div><button type="button" class="mao-icon-btn" onclick="maoToggleHelp(false)" aria-label="Fermer l’aide"><i class="fas fa-times"></i></button></div>
+        <div class="mao-shortcut-list">
+          <p><kbd>N</kbd> Nouvelle tâche</p>
+          <p><kbd>/</kbd> Recherche et filtres</p>
+          <p><kbd>S</kbd> Ouvrir ou fermer Session</p>
+          <p><kbd>Échap</kbd> Fermer les modales et panneaux</p>
+          <p><i class="fas fa-arrow-left"></i> Dans une todolist, revenir au statut précédent</p>
+        </div>
+      </section>
+    </div>
+    <div class="mao-task-modal" id="maoProjectPickerModal" hidden>
+      <div class="mao-task-modal-backdrop" onclick="maoToggleProjectPicker(false)"></div>
+      <section class="mao-task-modal-card" role="dialog" aria-modal="true" aria-labelledby="maoProjectPickerTitle">
+        <div class="mao-panel-heading"><div><p class="mao-eyebrow">MODÈLE DE TÂCHES</p><h3 id="maoProjectPickerTitle">Choisir le projet cible</h3></div><button type="button" class="mao-icon-btn" onclick="maoToggleProjectPicker(false)" aria-label="Fermer"><i class="fas fa-times"></i></button></div>
+        <label>Projet<select id="maoProjectPickerSelect"></select></label>
+        <div class="mao-task-modal-actions"><button type="button" class="mao-action-btn" onclick="maoToggleProjectPicker(false)">ANNULER</button><button type="button" class="mao-primary-btn" onclick="maoRunProjectPicker()">AJOUTER LES TÂCHES</button></div>
+      </section>
+    </div>
+    <div id="maoNotifications" class="mao-notifications" aria-live="polite"></div>
     <p class="mao-save-status" id="maoSaveStatus"><i class="fas fa-check-circle"></i> Sauvegarde locale activée</p>
   </div>
 </div>
@@ -2379,6 +2427,9 @@ function maoSortTasks(a, b) {
   if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
   return a.dueDate ? -1 : b.dueDate ? 1 : 0;
 }
+function maoEmptyTaskActions(projectId) {
+  return `<div class="mao-empty">Pas encore de tâche associée.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="openMaoTaskForm(null,'${maoEscape(projectId)}')"><i class="fas fa-plus"></i> Ajouter une tâche</button></div></div>`;
+}
 function maoTaskHTML(task) {
   const priorityClass = task.priority === "Urgente" ? "urgent" : task.priority === "Haute" ? "high" : "";
   const taskColor = ["turquoise","blue","violet","amber","coral"].includes(task.color) ? task.color : "turquoise";
@@ -2394,6 +2445,85 @@ function maoTaskHTML(task) {
   </div>`;
 }
 function maoEscape(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function maoSyncBodyOverflow() {
+  const open = ["maoTaskModal", "maoSessionModal", "maoConfirmModal", "maoHelpModal", "maoProjectPickerModal"].some(id => {
+    const modal = document.getElementById(id);
+    return modal && !modal.hidden;
+  });
+  document.body.style.overflow = open ? "hidden" : "";
+}
+function maoNotify(message, type = "info") {
+  const container = document.getElementById("maoNotifications");
+  if (!container) return;
+  const toast = document.createElement("div");
+  toast.className = `mao-toast mao-toast-${type}`;
+  const icon = type === "success" ? "fa-check-circle" : type === "error" ? "fa-exclamation-circle" : "fa-info-circle";
+  toast.innerHTML = `<i class="fas ${icon}"></i><span>${maoEscape(message)}</span><button type="button" aria-label="Fermer" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+let maoConfirmCallback = null;
+function maoToggleConfirmModal(force) {
+  const modal = document.getElementById("maoConfirmModal");
+  if (!modal) return;
+  const open = typeof force === "boolean" ? force : modal.hidden;
+  modal.hidden = !open;
+  if (!open) maoConfirmCallback = null;
+  maoSyncBodyOverflow();
+}
+function maoConfirm(message, onConfirm, confirmLabel = "CONFIRMER") {
+  maoConfirmCallback = onConfirm;
+  const messageElement = document.getElementById("maoConfirmMessage");
+  if (messageElement) messageElement.textContent = message;
+  const ok = document.getElementById("maoConfirmOk");
+  if (ok) ok.textContent = confirmLabel;
+  maoToggleConfirmModal(true);
+}
+function maoRunConfirm() {
+  const callback = maoConfirmCallback;
+  maoConfirmCallback = null;
+  maoToggleConfirmModal(false);
+  if (callback) callback();
+}
+function maoToggleHelp(force) {
+  const modal = document.getElementById("maoHelpModal");
+  if (!modal) return;
+  const open = typeof force === "boolean" ? force : modal.hidden;
+  modal.hidden = !open;
+  const toggle = document.getElementById("maoHelpToggle");
+  if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  maoSyncBodyOverflow();
+}
+let maoProjectPickerCallback = null;
+function maoChooseProject(onChoose, selectedId) {
+  maoProjectPickerCallback = onChoose;
+  const select = document.getElementById("maoProjectPickerSelect");
+  if (select) select.innerHTML = maoState.projects.map(project => `<option value="${maoEscape(project.id)}" ${project.id === selectedId ? "selected" : ""}>${maoEscape(project.name)}</option>`).join("");
+  maoToggleProjectPicker(true);
+}
+function maoToggleProjectPicker(force) {
+  const modal = document.getElementById("maoProjectPickerModal");
+  if (!modal) return;
+  const open = typeof force === "boolean" ? force : modal.hidden;
+  modal.hidden = !open;
+  if (!open) maoProjectPickerCallback = null;
+  maoSyncBodyOverflow();
+}
+function maoRunProjectPicker() {
+  const callback = maoProjectPickerCallback;
+  const projectId = document.getElementById("maoProjectPickerSelect")?.value;
+  maoProjectPickerCallback = null;
+  maoToggleProjectPicker(false);
+  if (callback && projectId) callback(projectId);
+}
+function maoOpenProjectCreator() {
+  switchMaoView("projects");
+  const accordion = document.getElementById("maoProjectCreateAccordion");
+  if (accordion) {
+    accordion.open = true;
+    accordion.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
 function maoTodayDateKey() {
   const now = new Date();
   const year = now.getFullYear();
@@ -2477,7 +2607,7 @@ function maoRenderGlobalFilters() {
   const count = document.getElementById("maoGlobalResultsCount");
   if (count) count.textContent = `${matches.length} résultat${matches.length > 1 ? "s" : ""}`;
   const list = document.getElementById("maoGlobalResults");
-  if (list) list.innerHTML = matches.map(maoTaskHTML).join("") || '<p class="mao-empty">Aucune tâche ne correspond à ces filtres.</p>';
+  if (list) list.innerHTML = matches.map(maoTaskHTML).join("") || '<div class="mao-empty">Aucune tâche ne correspond à ces filtres.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoResetFilters()">Réinitialiser les filtres</button></div></div>';
 }
 function maoRememberWork(projectId, taskId = null) {
   if (!projectId) return;
@@ -2591,7 +2721,7 @@ function maoRenderOverview() {
     if (priorityDiff) return priorityDiff;
     if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
     return a.dueDate ? -1 : b.dueDate ? 1 : 0;
-  }).slice(0,6).map(maoTaskHTML).join("") || '<p class="mao-empty">Aucune tâche ouverte.</p>';
+  }).slice(0,6).map(maoTaskHTML).join("") || '<div class="mao-empty">Aucune tâche ouverte.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="openMaoTaskForm()"><i class="fas fa-plus"></i> Ajouter une tâche</button></div></div>';
   const progress = document.getElementById("maoProjectProgress");
   // En mode projet unique, la fiche de synthèse ci-dessus contient déjà
   // le nom, l'avancement global et le détail par catégorie : ne pas répéter.
@@ -2606,7 +2736,7 @@ function maoRenderOverview() {
         const percent = all.length ? Math.round(done / all.length * 100) : 0;
         const phaseCells = ["Composition","Mixage","Mastering"].map(phase => { const items = all.filter(t => t.category === phase); const todo = items.filter(t => !t.status || t.status === "todo").length; const doing = items.filter(t => t.status === "doing").length; const finished = items.filter(t => t.status === "done").length; return `<div class="mao-phase-cell"><b>${phase}</b><span>${items.length ? `${todo} à faire · ${doing} en cours · ${finished} terminée(s)` : "Pas de tâche"}</span></div>`; }).join("");
         return `<div class="mao-project-line"><div class="mao-project-line-total"><b>${maoEscape(p.name)}</b><span>${percent}% · ${done}/${all.length} terminées</span></div><div class="mao-progress-track"><div class="mao-progress-fill" style="width:${percent}%"></div></div><div class="mao-phase-matrix">${phaseCells}</div></div>`;
-      }).join("") || '<p class="mao-empty">Aucun projet actif.</p>';
+      }).join("") || '<div class="mao-empty">Aucun projet actif.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoOpenProjectCreator()"><i class="fas fa-folder-plus"></i> Créer un projet</button></div></div>';
     }
   }
   maoRenderFocusCards();
@@ -2645,11 +2775,11 @@ function maoRenderToday() {
     return maoSortTasks(a, b);
   }).slice(0, 8);
   const priorityTarget = document.getElementById("maoTodayPriorityTasks");
-  if (priorityTarget) priorityTarget.innerHTML = priorityTasks.map(maoTaskHTML).join("") || `<p class="mao-empty">Aucune priorité pour aujourd’hui. Ajoute une échéance ou une priorité à une tâche.</p>`;
+  if (priorityTarget) priorityTarget.innerHTML = priorityTasks.map(maoTaskHTML).join("") || `<div class="mao-empty">Aucune priorité pour aujourd’hui.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="openMaoTaskForm()"><i class="fas fa-plus"></i> Ajouter une tâche</button></div></div>`;
   const deadlineTarget = document.getElementById("maoTodayDeadlines");
   if (deadlineTarget) {
     const deadlineTasks = openTasks.filter(task => task.dueDate).sort((a, b) => a.dueDate.localeCompare(b.dueDate) || maoSortTasks(a, b)).slice(0, 8);
-    deadlineTarget.innerHTML = deadlineTasks.map(maoTaskHTML).join("") || `<p class="mao-empty">Aucune échéance planifiée.</p>`;
+    deadlineTarget.innerHTML = deadlineTasks.map(maoTaskHTML).join("") || `<div class="mao-empty">Aucune échéance planifiée.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="openMaoTaskForm()"><i class="fas fa-plus"></i> Ajouter une tâche</button></div></div>`;
   }
 }
 function maoKanbanCardHTML(task) {
@@ -2674,7 +2804,7 @@ function maoRenderTasks(category) {
   const label = document.getElementById("maoCurrentProject" + category);
   if (label) label.textContent = selectedProject ? `Projet actif : ${selectedProject.name}` : "Sélectionne un projet pour afficher ses tâches";
   if (!selectedProject) {
-    target.innerHTML = '<div class="mao-empty mao-project-required"><i class="fas fa-folder-open"></i><p>Aucun projet sélectionné.</p><span>Choisis un morceau pour afficher son tableau de tâches.</span></div>';
+    target.innerHTML = '<div class="mao-empty mao-project-required"><i class="fas fa-folder-open"></i><p>Aucun projet sélectionné.</p><span>Choisis un morceau pour afficher son tableau de tâches.</span><div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoOpenProjectCreator()">Créer un projet</button><button type="button" class="mao-action-btn" onclick="openMaoTaskForm()">Ajouter une tâche</button></div></div>';
     return;
   }
   const tasks = maoState.tasks.filter(t => t.projectId === selectedProject.id && t.category === category);
@@ -2683,7 +2813,7 @@ function maoRenderTasks(category) {
     const items = tasks.filter(t => (t.status === "done" ? "done" : t.status === "doing" ? "doing" : "todo") === col.id);
     return `<section class="mao-kanban-column" data-kanban-status="${col.id}" ondragover="maoKanbanDragOver(event)" ondragleave="maoKanbanDragLeave(event)" ondrop="maoKanbanDrop(event,'${col.id}')">
       <h4 class="mao-kanban-column-head"><span><i class="fas ${col.icon}"></i> ${col.label}</span><span class="mao-kanban-count">${items.length}</span></h4>
-      <div class="mao-kanban-stack">${items.map(maoKanbanCardHTML).join("") || '<p class="mao-empty">Dépose une tâche ici</p>'}</div>
+      <div class="mao-kanban-stack">${items.map(maoKanbanCardHTML).join("") || '<div class="mao-empty">Dépose une tâche ici ou additionne-en une.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="openMaoTaskForm()">Ajouter une tâche</button></div></div>'}</div>
     </section>`;
   }).join("")}</div>`;
 }
@@ -2709,7 +2839,7 @@ function maoRenderProjects() {
   list.innerHTML = maoState.projects.map(p => {
     const tasks = maoState.tasks.filter(t => t.projectId === p.id), done = tasks.filter(t => t.status === "done").length;
     return `<button type="button" class="mao-project-card ${maoState.selectedProjectId === p.id ? "selected" : ""}" onclick="maoSelectProject('${p.id}')"><h4>${maoEscape(p.name)}</h4><p>${maoEscape(p.status)} · ${done}/${tasks.length} tâches terminées</p><p>${p.bpm ? maoEscape(p.bpm) + " BPM" : "BPM non défini"} ${p.key ? "· " + maoEscape(p.key) : ""}</p></button>`;
-  }).join("") || '<p class="mao-empty">Aucun projet pour le moment. Crée ton premier morceau avec le formulaire ci-dessus.</p>';
+  }).join("") || '<div class="mao-empty">Aucun projet pour le moment.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoOpenProjectCreator()"><i class="fas fa-folder-plus"></i> Créer un projet</button></div></div>';
   maoRenderProjectOptions();
   maoRenderProjectDetail();
 }
@@ -2722,7 +2852,7 @@ function maoRenderProjectDetail() {
   const tasks = maoState.tasks.filter(t => t.projectId === p.id);
   box.innerHTML = `<div class="mao-panel-heading"><div><p class="mao-eyebrow">FICHE PROJET</p><h3>${maoEscape(p.name)}</h3></div><button class="mao-icon-btn" onclick="maoDeleteProject('${p.id}')" title="Supprimer le projet et ses tâches"><i class="fas fa-trash"></i></button></div>
     <div class="mao-form-grid"><label>Statut<select id="maoDetailStatus"><option ${p.status==="En cours"?"selected":""}>En cours</option><option ${p.status==="En pause"?"selected":""}>En pause</option><option ${p.status==="À reprendre"?"selected":""}>À reprendre</option><option ${p.status==="Terminé"?"selected":""}>Terminé</option></select></label><label>BPM<input id="maoDetailBpm" value="${maoEscape(p.bpm || "")}"></label><label>Tonalité<input id="maoDetailKey" value="${maoEscape(p.key || "")}"></label><label>Référence<input id="maoDetailRef" value="${maoEscape(p.reference || "")}"></label><label class="mao-form-wide">Notes<textarea id="maoDetailNotes">${maoEscape(p.notes || "")}</textarea></label><button class="mao-primary-btn" onclick="maoSaveProjectDetail('${p.id}')">ENREGISTRER LA FICHE</button><button class="mao-action-btn" onclick="openMaoTaskForm(null,'${p.id}')">+ AJOUTER UNE TÂCHE</button></div>
-    <h4>Actions de ce projet (${tasks.length})</h4><div class="mao-task-list">${tasks.map(maoTaskHTML).join("") || '<p class="mao-empty">Pas encore de tâche associée.</p>'}</div>`;
+    <h4>Actions de ce projet (${tasks.length})</h4><div class="mao-task-list">${tasks.map(maoTaskHTML).join("") || maoEmptyTaskActions(p.id)}</div>`;
 }
 function maoSelectProject(id) {
   maoState.selectedProjectId = id;
@@ -2744,14 +2874,29 @@ function maoSaveProjectDetail(id) {
   p.notes = document.getElementById("maoDetailNotes").value; maoSave(); maoRender();
 }
 function maoDeleteProject(id) {
-  const p = maoState.projects.find(item => item.id === id); if (!p || !confirm(`Supprimer "${p.name}" et toutes ses tâches ?`)) return;
-  maoState.projects = maoState.projects.filter(item => item.id !== id); maoState.tasks = maoState.tasks.filter(t => t.projectId !== id);
-  maoState.selectedProjectId = null; maoOverviewProjectFilterId = "all"; maoSave(); maoRender();
+  const p = maoState.projects.find(item => item.id === id);
+  if (!p) return;
+  maoConfirm(`Supprimer "${p.name}" et toutes ses tâches ?`, () => {
+    maoState.projects = maoState.projects.filter(item => item.id !== id);
+    maoState.tasks = maoState.tasks.filter(t => t.projectId !== id);
+    maoState.selectedProjectId = null;
+    maoOverviewProjectFilterId = "all";
+    maoSave();
+    maoRender();
+    maoNotify("Projet supprimé.", "success");
+  }, "SUPPRIMER");
 }
 function maoToggleTask(id, checked) { const t = maoState.tasks.find(item => item.id === id); if (t) maoSetTaskStatus(t, checked ? "done" : "todo"); }
-function maoDeleteTask(id) { if (!confirm("Supprimer cette tâche ?")) return; maoState.tasks = maoState.tasks.filter(t => t.id !== id); maoSave(); maoRender(); }
+function maoDeleteTask(id) {
+  maoConfirm("Supprimer cette tâche ?", () => {
+    maoState.tasks = maoState.tasks.filter(t => t.id !== id);
+    maoSave();
+    maoRender();
+    maoNotify("Tâche supprimée.", "success");
+  }, "SUPPRIMER");
+}
 function openMaoTaskForm(category, projectId, taskId) {
-  if (!maoState.projects.length) { alert("Crée d'abord un projet pour pouvoir lui rattacher une tâche."); switchMaoView("projects"); return; }
+  if (!maoState.projects.length) { maoNotify("Crée d'abord un projet pour pouvoir lui rattacher une tâche.", "error"); switchMaoView("projects"); maoOpenProjectCreator(); return; }
   const modal = document.getElementById("maoTaskModal");
   const form = document.getElementById("maoTaskEditorForm");
   if (!modal || !form) return;
@@ -2769,25 +2914,29 @@ function openMaoTaskForm(category, projectId, taskId) {
   if (colorInput) colorInput.checked = true;
   document.getElementById("maoTaskModalTitle").textContent = task ? "Modifier la tâche" : "Nouvelle tâche personnalisée";
   modal.hidden = false;
+  maoSyncBodyOverflow();
   form.elements.title.focus();
 }
 function closeMaoTaskForm() {
   const modal = document.getElementById("maoTaskModal");
   if (modal) modal.hidden = true;
+  maoSyncBodyOverflow();
 }
 function maoEditTask(id) { const task = maoState.tasks.find(t => t.id === id); if (task) maoRememberWork(task.projectId, task.id); openMaoTaskForm(null, null, id); }
 function addMaoTemplate(category, templateKey) {
-  if (!maoState.projects.length) { alert("Crée d'abord un projet dans l'onglet PROJETS."); switchMaoView("projects"); return; }
-  let projectId = maoState.selectedProjectId || document.getElementById("maoQuickTaskProject")?.value || maoState.projects[0].id;
-  if (maoState.projects.length > 1) {
-    const chosen = prompt("Nom du projet cible :\n" + maoState.projects.map(p => p.name).join("\n"), maoProjectName(projectId));
-    if (chosen === null) return;
-    const match = maoState.projects.find(p => p.name.toLowerCase() === chosen.trim().toLowerCase());
-    if (!match) { alert("Projet introuvable. Aucun modèle ajouté."); return; }
-    projectId = match.id;
-  }
-  (maoTemplates[templateKey] || []).forEach(title => maoState.tasks.push({ id:maoId(), projectId, title, category, priority:"Normale", status:"todo", dueDate:"", createdAt:new Date().toISOString() }));
-  maoSave(); maoRender(); alert(`${maoTemplates[templateKey].length} tâches ajoutées à ${maoProjectName(projectId)}.`);
+  if (!maoState.projects.length) { maoNotify("Crée d'abord un projet dans l'onglet PROJETS.", "error"); switchMaoView("projects"); maoOpenProjectCreator(); return; }
+  const projectId = maoState.selectedProjectId || document.getElementById("maoQuickTaskProject")?.value || maoState.projects[0].id;
+  const addTasks = targetId => {
+    const target = maoState.projects.find(project => project.id === targetId);
+    if (!target) { maoNotify("Projet introuvable. Aucun modèle ajouté.", "error"); return; }
+    const titles = maoTemplates[templateKey] || [];
+    titles.forEach(title => maoState.tasks.push({ id:maoId(), projectId:target.id, title, category, priority:"Normale", status:"todo", dueDate:"", createdAt:new Date().toISOString() }));
+    maoSave();
+    maoRender();
+    maoNotify(`${titles.length} tâches ajoutées à ${target.name}.`, "success");
+  };
+  if (maoState.projects.length > 1) maoChooseProject(addTasks, projectId);
+  else addTasks(projectId);
 }
 document.addEventListener("DOMContentLoaded", () => {
   try { if (localStorage.getItem("sanctuary_mao_theme") === "light") maoToggleTheme(true); } catch (_) {}
@@ -2806,7 +2955,35 @@ document.addEventListener("DOMContentLoaded", () => {
   if (maoActiveSession?.startedAt) maoStartSessionTicker();
   maoRenderSession();
   maoRenderToday();
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeMaoTaskForm(); maoToggleSessionModal(false); } });
+  document.addEventListener("keydown", e => {
+    const target = e.target;
+    const typing = target && (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable);
+    if (e.key === "Escape") {
+      closeMaoTaskForm();
+      maoToggleSessionModal(false);
+      maoToggleConfirmModal(false);
+      maoToggleHelp(false);
+      maoToggleProjectPicker(false);
+      maoToggleFilters(false);
+      return;
+    }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "n" || e.key === "N") {
+      e.preventDefault();
+      const taskModal = document.getElementById("maoTaskModal");
+      if (taskModal && !taskModal.hidden) return;
+      openMaoTaskForm();
+    }
+    if (e.key === "/") {
+      e.preventDefault();
+      maoToggleFilters(true);
+      document.getElementById("maoFilterSearch")?.focus();
+    }
+    if (e.key === "s" || e.key === "S") {
+      e.preventDefault();
+      maoToggleSessionModal();
+    }
+  });
   document.getElementById("maoProjectForm")?.addEventListener("submit", e => {
     e.preventDefault(); const f = e.currentTarget;
     const project = { id:maoId(), name:f.elements.name.value.trim(), status:f.elements.status.value, bpm:f.elements.bpm.value.trim(), key:f.elements.key.value.trim(), reference:f.elements.reference.value.trim(), notes:f.elements.notes.value, createdAt:new Date().toISOString() };
@@ -2815,7 +2992,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const selectedSeedTasks = [...f.querySelectorAll(".mao-seed-task:checked")];
     selectedSeedTasks.forEach(input => maoState.tasks.push({ id:maoId(), projectId:project.id, title:input.dataset.title, category:input.dataset.category, priority:"Normale", status:"todo", dueDate:"", createdAt:new Date().toISOString() }));
     f.reset(); maoSave(); maoRender();
-    if (selectedSeedTasks.length) alert(`${selectedSeedTasks.length} tâche(s) ajoutée(s) au nouveau projet.`);
+    if (selectedSeedTasks.length) maoNotify(`${selectedSeedTasks.length} tâche(s) ajoutée(s) au nouveau projet.`, "success");
   });
   document.getElementById("maoProjectForm")?.addEventListener("change", e => {
     const target = e.target;
@@ -2867,7 +3044,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("maoQuickTaskForm")?.addEventListener("submit", e => {
     e.preventDefault(); const f = e.currentTarget;
-    if (!f.elements.project.value) { alert("Choisis un projet."); return; }
+    if (!f.elements.project.value) { maoNotify("Choisis un projet.", "error"); f.elements.project.focus(); return; }
     const newTask = { id:maoId(), projectId:f.elements.project.value, title:f.elements.title.value.trim(), category:f.elements.category.value, priority:f.elements.priority.value, status:"todo", dueDate:"", createdAt:new Date().toISOString() };
     maoState.tasks.push(newTask); maoRememberWork(newTask.projectId, newTask.id);
     f.reset(); maoSave(); maoRender();
@@ -2888,7 +3065,7 @@ function maoToggleSessionModal(force) {
   modal.hidden = !open;
   const toggle = document.getElementById("maoSessionToggle");
   if (toggle) toggle.setAttribute("aria-expanded", String(open));
-  document.body.style.overflow = open ? "hidden" : "";
+  maoSyncBodyOverflow();
   if (open) maoRenderSession();
 }
 function maoRenderSession() {
@@ -2906,13 +3083,13 @@ function maoRenderSession() {
   document.getElementById("maoSessionMeta").textContent = active ? "Objectif : " + maoActiveSession.objective : maoPendingSession ? "Session terminée · note ce que tu as accompli." : "Choisis un projet et un objectif, puis démarre.";
   document.getElementById("maoSessionTimer").textContent = active ? maoFormatDuration(Date.now() - maoActiveSession.startedAt) : "00:00:00";
   const history = document.getElementById("maoSessionHistory");
-  history.innerHTML = maoSessionHistory.slice(0,8).map(item => `<article class="mao-session-entry"><b>${maoEscape(item.projectName)}</b> · ${maoEscape(item.dateLabel)} · ${maoEscape(item.duration)}<p><b>Objectif :</b> ${maoEscape(item.objective)}</p>${item.notes ? `<p>${maoEscape(item.notes)}</p>` : ""}</article>`).join("") || '<p class="mao-empty">Aucune session enregistrée.</p>';
+  history.innerHTML = maoSessionHistory.slice(0,8).map(item => `<article class="mao-session-entry"><b>${maoEscape(item.projectName)}</b> · ${maoEscape(item.dateLabel)} · ${maoEscape(item.duration)}<p><b>Objectif :</b> ${maoEscape(item.objective)}</p>${item.notes ? `<p>${maoEscape(item.notes)}</p>` : ""}</article>`).join("") || '<div class="mao-empty">Aucune session enregistrée.<div class="mao-empty-actions"><button type="button" class="mao-action-btn" onclick="maoToggleSessionModal(true)"><i class="fas fa-play"></i> Démarrer une session</button></div></div>';
 }
 function maoStartSessionTicker() { if (maoSessionTick) clearInterval(maoSessionTick); maoSessionTick = setInterval(() => { const timer = document.getElementById("maoSessionTimer"); if (timer && maoActiveSession) timer.textContent = maoFormatDuration(Date.now() - maoActiveSession.startedAt); }, 1000); }
 function maoStartSession() {
   const projectId = document.getElementById("maoSessionProject").value, objective = document.getElementById("maoSessionObjective").value.trim();
-  if (!projectId) { alert("Choisis un projet pour cette session."); return; }
-  if (!objective) { alert("Indique un objectif simple pour cette session."); document.getElementById("maoSessionObjective").focus(); return; }
+  if (!projectId) { maoNotify("Choisis un projet pour cette session.", "error"); document.getElementById("maoSessionProject").focus(); return; }
+  if (!objective) { maoNotify("Indique un objectif simple pour cette session.", "error"); document.getElementById("maoSessionObjective").focus(); return; }
   maoActiveSession = { projectId, objective, startedAt:Date.now() };
   localStorage.setItem("sanctuary_mao_active_session", JSON.stringify(maoActiveSession));
   maoRenderSession(); maoStartSessionTicker();
@@ -2946,9 +3123,15 @@ function importMaoData(event) {
     try {
       const parsed = JSON.parse(reader.result); const data = parsed.data || parsed;
       if (!Array.isArray(data.projects) || !Array.isArray(data.tasks)) throw new Error("Format invalide");
-      if (!confirm("Remplacer les projets et tâches actuels par les données importées ?")) return;
-      maoState = { projects:data.projects, tasks:data.tasks, selectedProjectId:data.selectedProjectId || null }; if (Array.isArray(parsed.sessions)) { maoSessionHistory = parsed.sessions; localStorage.setItem("sanctuary_mao_session_history", JSON.stringify(maoSessionHistory)); } maoSave(); maoRender(); maoRenderSession(); alert("Import terminé.");
-    } catch (error) { alert("Fichier JSON invalide ou incompatible."); }
+      maoConfirm("Remplacer les projets et tâches actuels par les données importées ?", () => {
+        maoState = { projects:data.projects, tasks:data.tasks, selectedProjectId:data.selectedProjectId || null };
+        if (Array.isArray(parsed.sessions)) { maoSessionHistory = parsed.sessions; localStorage.setItem("sanctuary_mao_session_history", JSON.stringify(maoSessionHistory)); }
+        maoSave();
+        maoRender();
+        maoRenderSession();
+        maoNotify("Import terminé.", "success");
+      }, "IMPORTER");
+    } catch (error) { maoNotify("Fichier JSON invalide ou incompatible.", "error"); }
     event.target.value = "";
   };
   reader.readAsText(file);
