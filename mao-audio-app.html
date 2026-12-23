@@ -1690,6 +1690,13 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-action-btn,.mao-primary-btn,.mao-template-card button { border:1px solid var(--accent-color); color:var(--accent-color); background:transparent; padding:10px 13px; font:700 .72rem 'Orbitron',sans-serif; cursor:pointer; border-radius:3px; transition:.2s; }
 .mao-action-btn:hover,.mao-template-card button:hover { background:var(--accent-color); color:#fff; }
 .mao-subnav { display:flex; flex-wrap:wrap; gap:7px; padding:10px; margin-bottom:18px; border:1px solid var(--border-color); background:var(--panel-bg); }
+.mao-global-filters { display:flex; flex-wrap:wrap; gap:8px; padding:10px; margin-bottom:14px; border:1px solid var(--border-color); background:var(--panel-bg); }
+.mao-global-filters input,.mao-global-filters select { flex:1 1 150px; min-width:0; box-sizing:border-box; padding:10px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--text-primary); border-radius:3px; font:inherit; }
+.mao-filter-search { position:relative; flex:2 1 240px; display:flex; }
+.mao-filter-search input { width:100%; padding-left:34px; }
+.mao-filter-search i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); }
+.mao-global-results { margin-bottom:14px; }
+.mao-global-results[hidden] { display:none; }
 .mao-tab { flex:1 1 auto; min-width:125px; padding:11px 12px; background:transparent; border:1px solid rgba(148,163,184,.25); color:var(--text-muted); cursor:pointer; font:700 .7rem 'Orbitron',sans-serif; transition:all .2s ease; }
 .mao-tab[data-mao-view="composition"] { border-left:3px solid #b36bff; }
 .mao-tab[data-mao-view="mixage"] { border-left:3px solid #38bdf8; }
@@ -1958,6 +1965,15 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-phase-cell span { display:block; font-size:.67rem; color:var(--text-muted); line-height:1.45; }
 .mao-project-line-total { align-items:center; }
 @media(max-width:650px) { .mao-focus-grid { grid-template-columns:1fr; }.mao-phase-matrix { gap:5px; }.mao-phase-cell { padding:7px 5px; }.mao-phase-cell span { font-size:.62rem; } }
+@media(max-width:650px) {
+  .mao-global-filters input,.mao-global-filters select { flex:1 1 100%; }
+  .mao-filter-search { flex-basis:100%; }
+  .mao-global-filters .mao-action-btn { min-height:44px; }
+  .mao-icon-btn,.mao-day-priority-btn { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+  .mao-task-actions { gap:8px; }
+  .mao-task-row input[type=checkbox] { width:22px; height:22px; }
+  .mao-kanban-card-actions .mao-icon-btn { min-width:44px; min-height:44px; }
+}
 
 </style>
 </head>
@@ -1996,6 +2012,19 @@ body.light-mode .tool-btn-gear-mao:hover {
       <button class="mao-mobile-tab" data-mao-view="projects" onclick="switchMaoView('projects')"><i class="fas fa-folder-open"></i><span>Projets</span></button>
       <button class="mao-mobile-tab" data-mao-view="resources" onclick="switchMaoView('resources')"><i class="fas fa-book"></i><span>Ressources</span></button>
     </nav>
+
+    <section class="mao-global-filters" aria-label="Recherche et filtres globaux">
+      <div class="mao-filter-search"><i class="fas fa-search"></i><input id="maoFilterSearch" type="search" placeholder="Rechercher une tâche ou un projet..." aria-label="Rechercher une tâche ou un projet" oninput="maoUpdateFiltersFromControls()"></div>
+      <select id="maoFilterProject" aria-label="Filtrer par projet" onchange="maoUpdateFiltersFromControls()"><option value="all">Tous les projets</option></select>
+      <select id="maoFilterCategory" aria-label="Filtrer par catégorie" onchange="maoUpdateFiltersFromControls()"><option value="all">Toutes les catégories</option><option value="Composition">Composition</option><option value="Mixage">Mixage</option><option value="Mastering">Mastering</option><option value="Projet">Projet</option></select>
+      <select id="maoFilterPriority" aria-label="Filtrer par priorité" onchange="maoUpdateFiltersFromControls()"><option value="all">Toutes les priorités</option><option value="Basse">Basse</option><option value="Normale">Normale</option><option value="Haute">Haute</option><option value="Urgente">Urgente</option></select>
+      <select id="maoFilterDue" aria-label="Filtrer par échéance" onchange="maoUpdateFiltersFromControls()"><option value="all">Toutes les échéances</option><option value="overdue">En retard</option><option value="today">Aujourd’hui</option><option value="upcoming">À venir</option><option value="none">Sans échéance</option></select>
+      <button type="button" class="mao-action-btn" onclick="maoResetFilters()"><i class="fas fa-rotate-left"></i> Réinitialiser</button>
+    </section>
+    <section class="mao-panel mao-global-results" id="maoGlobalResultsPanel" hidden>
+      <div class="mao-panel-heading"><div><p class="mao-eyebrow">RÉSULTATS GLOBAUX</p><h3>Tâches correspondantes</h3></div><span class="mao-pill" id="maoGlobalResultsCount">0 résultat</span></div>
+      <div id="maoGlobalResults" class="mao-task-list"></div>
+    </section>
 
     <section class="mao-view active" id="mao-view-overview">
       <div class="mao-stats-grid">
@@ -2207,6 +2236,7 @@ body.light-mode .tool-btn-gear-mao:hover {
 const MAO_STORAGE_KEY = "sanctuary_mao_workspace_v1";
 let maoState = { projects: [], tasks: [], selectedProjectId: null };
 let maoOverviewProjectFilterId = "all";
+let maoFilters = { search: "", projectId: "all", category: "all", priority: "all", due: "all" };
 const maoTemplates = {
   idea: ["Définir l'intention et l'ambiance du morceau", "Choisir 1 à 2 références musicales", "Noter les idées mélodiques et harmoniques"],
   foundation: ["Définir le BPM et la tonalité", "Créer le groove / pattern rythmique principal", "Poser la progression d'accords"],
@@ -2260,13 +2290,83 @@ function maoStatusLabel(status) { return status === "done" ? "Terminée" : statu
 function maoTaskHTML(task) {
   const priorityClass = task.priority === "Urgente" ? "urgent" : task.priority === "Haute" ? "high" : "";
   const taskColor = ["turquoise","blue","violet","amber","coral"].includes(task.color) ? task.color : "turquoise";
+  const currentStatus = task.status || "todo";
+  const nextStatus = currentStatus === "done" ? "todo" : currentStatus === "doing" ? "done" : "doing";
+  const nextStatusLabel = nextStatus === "done" ? "Terminée" : nextStatus === "doing" ? "En cours" : "À faire";
+  const nextStatusIcon = nextStatus === "done" ? "fa-check" : nextStatus === "doing" ? "fa-spinner" : "fa-undo";
   return `<div class="mao-task-row ${task.status === "done" ? "is-done" : ""}" data-task-color="${taskColor}">
     <input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)">
     <div><div class="mao-task-title">${maoEscape(task.title)}</div><div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span><span class="mao-pill mao-task-color-pill">${taskColor === "turquoise" ? "Turquoise" : taskColor === "blue" ? "Bleu" : taskColor === "violet" ? "Violet" : taskColor === "amber" ? "Ambre" : "Corail"}</span>${task.dueDate ? `<span>Échéance : ${maoEscape(task.dueDate)}</span>` : ""}</div></div>
-    <div class="mao-task-actions"><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
+    <div class="mao-task-actions"><button class="mao-icon-btn mao-status-btn" title="Passer à : ${nextStatusLabel}" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${task.id}')"><i class="fas ${nextStatusIcon}"></i></button><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
   </div>`;
 }
 function maoEscape(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function maoTodayDateKey() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+function maoTaskMatchesFilters(task) {
+  const search = maoFilters.search.toLocaleLowerCase("fr");
+  if (search) {
+    const haystack = `${task.title || ""} ${task.category || ""} ${maoProjectName(task.projectId)}`.toLocaleLowerCase("fr");
+    if (!haystack.includes(search)) return false;
+  }
+  if (maoFilters.projectId !== "all" && task.projectId !== maoFilters.projectId) return false;
+  if (maoFilters.category !== "all" && task.category !== maoFilters.category) return false;
+  if (maoFilters.priority !== "all" && (task.priority || "Normale") !== maoFilters.priority) return false;
+  const today = maoTodayDateKey();
+  if (maoFilters.due === "overdue" && (task.status === "done" || !task.dueDate || task.dueDate >= today)) return false;
+  if (maoFilters.due === "today" && task.dueDate !== today) return false;
+  if (maoFilters.due === "upcoming" && (!task.dueDate || task.dueDate <= today)) return false;
+  if (maoFilters.due === "none" && task.dueDate) return false;
+  return true;
+}
+function maoFiltersActive() {
+  return Boolean(maoFilters.search.trim()) || ["projectId", "category", "priority", "due"].some(key => maoFilters[key] !== "all");
+}
+function maoUpdateFiltersFromControls() {
+  maoFilters.search = document.getElementById("maoFilterSearch")?.value.trim() || "";
+  maoFilters.projectId = document.getElementById("maoFilterProject")?.value || "all";
+  maoFilters.category = document.getElementById("maoFilterCategory")?.value || "all";
+  maoFilters.priority = document.getElementById("maoFilterPriority")?.value || "all";
+  maoFilters.due = document.getElementById("maoFilterDue")?.value || "all";
+  maoRenderGlobalFilters();
+}
+function maoResetFilters() {
+  maoFilters = { search: "", projectId: "all", category: "all", priority: "all", due: "all" };
+  const values = { maoFilterSearch: "", maoFilterProject: "all", maoFilterCategory: "all", maoFilterPriority: "all", maoFilterDue: "all" };
+  Object.entries(values).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.value = value;
+  });
+  maoRenderGlobalFilters();
+}
+function maoRenderGlobalFilters() {
+  if (maoFilters.projectId !== "all" && !maoState.projects.some(project => project.id === maoFilters.projectId)) maoFilters.projectId = "all";
+  const projectSelect = document.getElementById("maoFilterProject");
+  if (projectSelect) {
+    projectSelect.innerHTML = '<option value="all">Tous les projets</option>' + maoState.projects.map(project => `<option value="${maoEscape(project.id)}">${maoEscape(project.name)}</option>`).join("");
+    projectSelect.value = maoFilters.projectId;
+  }
+  const panel = document.getElementById("maoGlobalResultsPanel");
+  const active = maoFiltersActive();
+  if (panel) panel.hidden = !active;
+  if (!active) return;
+  const matches = maoState.tasks.filter(maoTaskMatchesFilters).sort((a, b) => {
+    const aDone = a.status === "done" ? 1 : 0;
+    const bDone = b.status === "done" ? 1 : 0;
+    if (aDone !== bDone) return aDone - bDone;
+    if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+    return a.dueDate ? -1 : b.dueDate ? 1 : 0;
+  });
+  const count = document.getElementById("maoGlobalResultsCount");
+  if (count) count.textContent = `${matches.length} résultat${matches.length > 1 ? "s" : ""}`;
+  const list = document.getElementById("maoGlobalResults");
+  if (list) list.innerHTML = matches.map(maoTaskHTML).join("") || '<p class="mao-empty">Aucune tâche ne correspond à ces filtres.</p>';
+}
 function maoRememberWork(projectId, taskId = null) {
   if (!projectId) return;
   try { localStorage.setItem("sanctuary_mao_last_work", JSON.stringify({ projectId, taskId, at:Date.now() })); } catch (_) {}
@@ -2310,7 +2410,7 @@ function maoOpenDailyPriority() {
   if (!task) return; maoState.selectedProjectId = task.projectId; maoOverviewProjectFilterId = task.projectId; maoSave(); maoRender();
   const view = task.category.toLowerCase(); if (["composition","mixage","mastering"].includes(view)) switchMaoView(view); else switchMaoView("projects");
 }
-function maoRender() { maoRenderProjectOptions(); maoRenderOverview(); maoRenderProjects(); maoRenderSession(); ["Composition","Mixage","Mastering"].forEach(maoRenderTasks); }
+function maoRender() { maoRenderProjectOptions(); maoRenderGlobalFilters(); maoRenderOverview(); maoRenderProjects(); maoRenderSession(); ["Composition","Mixage","Mastering"].forEach(maoRenderTasks); }
 function maoRenderProjectOptions() {
   const select = document.getElementById("maoQuickTaskProject");
   if (!select) return;
@@ -2437,7 +2537,7 @@ function maoRenderTasks(category) {
 }
 function maoSetTaskStatus(task, status) { if (!task || task.status === status) return; task.statusHistory = Array.isArray(task.statusHistory) ? task.statusHistory : []; task.statusHistory.push(task.status || "todo"); if (task.statusHistory.length > 20) task.statusHistory.shift(); task.status = status; if (status === "done" && maoGetDailyPriority()?.taskId === task.id) localStorage.removeItem("sanctuary_mao_daily_priority"); maoRememberWork(task.projectId, task.id); maoSave(); maoRender(); }
 function maoUndoTaskStatus(id) { const task = maoState.tasks.find(t => t.id === id); if (!task || !task.statusHistory?.length) return; task.status = task.statusHistory.pop(); maoRememberWork(task.projectId, task.id); maoSave(); maoRender(); }
-function maoCycleTaskStatus(id) { const task = maoState.tasks.find(t => t.id === id); if (!task) return; maoSetTaskStatus(task, task.status === "todo" ? "doing" : task.status === "doing" ? "done" : "todo"); }
+function maoCycleTaskStatus(id) { const task = maoState.tasks.find(t => t.id === id); if (!task) return; const currentStatus = task.status || "todo"; maoSetTaskStatus(task, currentStatus === "todo" ? "doing" : currentStatus === "doing" ? "done" : "todo"); }
 let maoDraggedTaskId = null;
 function maoKanbanDragStart(event, id) { maoDraggedTaskId = id; event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", id); event.currentTarget.classList.add("is-dragging"); }
 function maoKanbanDragEnd(event) { event.currentTarget.classList.remove("is-dragging"); document.querySelectorAll(".mao-kanban-column.is-over").forEach(el => el.classList.remove("is-over")); maoDraggedTaskId = null; }
