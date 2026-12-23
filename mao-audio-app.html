@@ -1749,6 +1749,7 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-task-meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; color:var(--text-muted); font-size:.75rem; }
 .mao-pill { display:inline-block; padding:2px 7px; border:1px solid var(--border-color); color:var(--text-muted); font-size:.67rem; border-radius:20px; }
 .mao-pill.high { color:#ffb834; border-color:#ffb83488; }.mao-pill.urgent { color:#ff5364; border-color:#ff536488; }
+.mao-overdue-text { color:#ff5364; font-weight:700; }
 .mao-task-actions { display:flex; gap:5px; }
 .mao-icon-btn { background:transparent; border:1px solid var(--border-color); color:var(--text-muted); padding:6px 8px; cursor:pointer; }
 .mao-icon-btn:hover { color:var(--accent-color); border-color:var(--accent-color); }
@@ -1893,8 +1894,8 @@ body.light-mode .tool-btn-gear-mao:hover {
 
 @media(max-width:650px) {
   .mao-subnav { display:none; }
-  .mao-mobile-nav { position:fixed; z-index:9999; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px; padding:7px 5px calc(7px + env(safe-area-inset-bottom)); background:var(--panel-bg); border-top:1px solid var(--border-color); box-shadow:0 -5px 18px rgba(0,0,0,.22); }
-  .mao-mobile-tab { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:7px 1px; border:0; border-radius:4px; background:transparent; color:var(--text-muted); cursor:pointer; font:600 .58rem sans-serif; }
+  .mao-mobile-nav { position:fixed; z-index:9999; left:0; right:0; bottom:0; display:flex; overflow-x:auto; gap:2px; padding:7px 5px calc(7px + env(safe-area-inset-bottom)); background:var(--panel-bg); border-top:1px solid var(--border-color); box-shadow:0 -5px 18px rgba(0,0,0,.22); }
+  .mao-mobile-tab { flex:0 0 72px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:7px 1px; border:0; border-radius:4px; background:transparent; color:var(--text-muted); cursor:pointer; font:600 .58rem sans-serif; }
   .mao-mobile-tab i { font-size:1rem; }
   .mao-mobile-tab[data-mao-view="composition"] { border-top:2px solid #b36bff; }
   .mao-mobile-tab[data-mao-view="mixage"] { border-top:2px solid #38bdf8; }
@@ -1980,7 +1981,8 @@ body.light-mode .tool-btn-gear-mao:hover {
     </header>
 
     <nav class="mao-subnav" aria-label="Navigation MAO">
-      <button class="mao-tab active" data-mao-view="overview" onclick="switchMaoView('overview')"><i class="fas fa-chart-pie"></i> VUE GÉNÉRALE</button>
+      <button class="mao-tab active" data-mao-view="aujourdhui" onclick="switchMaoView('aujourdhui')"><i class="fas fa-sun"></i> AUJOURD’HUI</button>
+      <button class="mao-tab" data-mao-view="overview" onclick="switchMaoView('overview')"><i class="fas fa-chart-pie"></i> VUE GÉNÉRALE</button>
       <button class="mao-tab" data-mao-view="composition" onclick="switchMaoView('composition')"><i class="fas fa-music"></i> COMPOSITION</button>
       <button class="mao-tab" data-mao-view="mixage" onclick="switchMaoView('mixage')"><i class="fas fa-sliders-h"></i> MIXAGE</button>
       <button class="mao-tab" data-mao-view="mastering" onclick="switchMaoView('mastering')"><i class="fas fa-wave-square"></i> MASTERING</button>
@@ -1989,7 +1991,8 @@ body.light-mode .tool-btn-gear-mao:hover {
     </nav>
 
     <nav class="mao-mobile-nav" aria-label="Navigation mobile MAO">
-      <button class="mao-mobile-tab active" data-mao-view="overview" onclick="switchMaoView('overview')"><i class="fas fa-chart-pie"></i><span>Accueil</span></button>
+      <button class="mao-mobile-tab active" data-mao-view="aujourdhui" onclick="switchMaoView('aujourdhui')"><i class="fas fa-sun"></i><span>Aujourd’hui</span></button>
+      <button class="mao-mobile-tab" data-mao-view="overview" onclick="switchMaoView('overview')"><i class="fas fa-chart-pie"></i><span>Accueil</span></button>
       <button class="mao-mobile-tab" data-mao-view="composition" onclick="switchMaoView('composition')"><i class="fas fa-music"></i><span>Compo</span></button>
       <button class="mao-mobile-tab" data-mao-view="mixage" onclick="switchMaoView('mixage')"><i class="fas fa-sliders-h"></i><span>Mix</span></button>
       <button class="mao-mobile-tab" data-mao-view="mastering" onclick="switchMaoView('mastering')"><i class="fas fa-wave-square"></i><span>Master</span></button>
@@ -1997,7 +2000,31 @@ body.light-mode .tool-btn-gear-mao:hover {
       <button class="mao-mobile-tab" data-mao-view="resources" onclick="switchMaoView('resources')"><i class="fas fa-book"></i><span>Ressources</span></button>
     </nav>
 
-    <section class="mao-view active" id="mao-view-overview">
+    <section class="mao-view active" id="mao-view-aujourdhui">
+      <div class="mao-section-intro"><p class="mao-eyebrow">TABLEAU DE BORD // JOURNÉE</p><h3>Aujourd’hui</h3><p>Tes priorités, tes retards et tes prochaines échéances pour avancer sans te disperser.</p></div>
+      <div class="mao-stats-grid">
+        <article class="mao-stat-card"><span><i class="fas fa-exclamation-triangle"></i> EN RETARD</span><strong id="maoTodayOverdue">0</strong><small>Tâches avec échéance passée</small></article>
+        <article class="mao-stat-card"><span><i class="fas fa-fire"></i> URGENTES</span><strong id="maoTodayUrgent">0</strong><small>Priorités haute ou urgente</small></article>
+        <article class="mao-stat-card"><span><i class="fas fa-calendar-day"></i> AUJOURD’HUI</span><strong id="maoTodayDue">0</strong><small>Échéances pour aujourd’hui</small></article>
+        <article class="mao-stat-card"><span><i class="fas fa-clock"></i> PROCHAINE ÉCHÉANCE</span><strong class="mao-stat-date" id="maoTodayNext">—</strong><small>Prochaine date planifiée</small></article>
+      </div>
+      <div class="mao-focus-grid">
+        <section class="mao-focus-card" aria-live="polite"><h3><i class="fas fa-bullseye"></i> PRIORITÉ DU JOUR</h3><div id="maoTodayDailyPriority"><p>Aucune priorité définie pour aujourd’hui.</p></div></section>
+        <section class="mao-focus-card" aria-live="polite"><h3><i class="fas fa-stopwatch"></i> SESSION</h3><div id="maoTodaySession"><p>Aucune session en cours.</p></div></section>
+      </div>
+      <div class="mao-main-grid">
+        <section class="mao-panel">
+          <div class="mao-panel-heading"><div><p class="mao-eyebrow">PRIORITÉS</p><h3>À traiter en priorité</h3></div><button class="mao-text-btn" onclick="switchMaoView('overview')">Vue générale <i class="fas fa-arrow-right"></i></button></div>
+          <div id="maoTodayPriorityTasks" class="mao-task-list"><p class="mao-empty">Chargement...</p></div>
+        </section>
+        <section class="mao-panel">
+          <div class="mao-panel-heading"><div><p class="mao-eyebrow">ÉCHÉANCES</p><h3>Retards et à venir</h3></div></div>
+          <div id="maoTodayDeadlines" class="mao-task-list"><p class="mao-empty">Chargement...</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="mao-view" id="mao-view-overview">
       <div class="mao-stats-grid">
         <article class="mao-stat-card"><span><i class="fas fa-folder-open"></i> PROJETS ACTIFS</span><strong id="maoStatProjects">0</strong><small>Projets non archivés</small></article>
         <article class="mao-stat-card"><span><i class="fas fa-list-ul"></i> TÂCHES À FAIRE</span><strong id="maoStatTodo">0</strong><small>À traiter ou en cours</small></article>
@@ -2252,17 +2279,47 @@ function switchMaoView(view) {
   document.querySelectorAll(".mao-view").forEach(panel => panel.classList.toggle("active", panel.id === "mao-view-" + view));
   if (view === "projects") maoRenderProjects();
   if (view === "overview") maoRenderOverview();
+  if (view === "aujourdhui") maoRenderToday();
   if (view === "session") maoRenderSession();
   if (["composition", "mixage", "mastering"].includes(view)) maoRenderTasks(view[0].toUpperCase() + view.slice(1));
 }
 function maoProjectName(id) { return maoState.projects.find(p => p.id === id)?.name || "Projet supprimé"; }
 function maoStatusLabel(status) { return status === "done" ? "Terminée" : status === "doing" ? "En cours" : "À faire"; }
+function maoDayNumber(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+  if (!match) return null;
+  return Math.floor(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) / 86400000);
+}
+function maoTodayDayNumber() {
+  const now = new Date();
+  return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+}
+function maoDayDiff(value) {
+  const day = maoDayNumber(value);
+  return day === null ? null : day - maoTodayDayNumber();
+}
+function maoFormatDueDate(value) {
+  const diff = maoDayDiff(value);
+  if (diff === null) return value;
+  if (diff < 0) return `En retard de ${Math.abs(diff)} j`;
+  if (diff === 0) return "Aujourd’hui";
+  if (diff === 1) return "Demain";
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+}
+function maoSortTasks(a, b) {
+  const rank = { Urgente: 0, Haute: 1, Normale: 2, Basse: 3 };
+  const priorityDiff = (rank[a.priority] ?? 2) - (rank[b.priority] ?? 2);
+  if (priorityDiff) return priorityDiff;
+  if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+  return a.dueDate ? -1 : b.dueDate ? 1 : 0;
+}
 function maoTaskHTML(task) {
   const priorityClass = task.priority === "Urgente" ? "urgent" : task.priority === "Haute" ? "high" : "";
   const taskColor = ["turquoise","blue","violet","amber","coral"].includes(task.color) ? task.color : "turquoise";
   return `<div class="mao-task-row ${task.status === "done" ? "is-done" : ""}" data-task-color="${taskColor}">
     <input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)">
-    <div><div class="mao-task-title">${maoEscape(task.title)}</div><div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span><span class="mao-pill mao-task-color-pill">${taskColor === "turquoise" ? "Turquoise" : taskColor === "blue" ? "Bleu" : taskColor === "violet" ? "Violet" : taskColor === "amber" ? "Ambre" : "Corail"}</span>${task.dueDate ? `<span>Échéance : ${maoEscape(task.dueDate)}</span>` : ""}</div></div>
+    <div><div class="mao-task-title">${maoEscape(task.title)}</div><div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span><span class="mao-pill mao-task-color-pill">${taskColor === "turquoise" ? "Turquoise" : taskColor === "blue" ? "Bleu" : taskColor === "violet" ? "Violet" : taskColor === "amber" ? "Ambre" : "Corail"}</span>${task.dueDate ? `<span class="${maoDayDiff(task.dueDate) < 0 ? "mao-overdue-text" : ""}">Échéance : ${maoEscape(maoFormatDueDate(task.dueDate))}</span>` : ""}</div></div>
     <div class="mao-task-actions"><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
   </div>`;
 }
@@ -2310,7 +2367,7 @@ function maoOpenDailyPriority() {
   if (!task) return; maoState.selectedProjectId = task.projectId; maoOverviewProjectFilterId = task.projectId; maoSave(); maoRender();
   const view = task.category.toLowerCase(); if (["composition","mixage","mastering"].includes(view)) switchMaoView(view); else switchMaoView("projects");
 }
-function maoRender() { maoRenderProjectOptions(); maoRenderOverview(); maoRenderProjects(); maoRenderSession(); ["Composition","Mixage","Mastering"].forEach(maoRenderTasks); }
+function maoRender() { maoRenderProjectOptions(); maoRenderOverview(); maoRenderToday(); maoRenderProjects(); maoRenderSession(); ["Composition","Mixage","Mastering"].forEach(maoRenderTasks); }
 function maoRenderProjectOptions() {
   const select = document.getElementById("maoQuickTaskProject");
   if (!select) return;
@@ -2399,6 +2456,44 @@ function maoRenderOverview() {
   }
   maoRenderFocusCards();
   maoRenderProjectOptions();
+}
+function maoRenderToday() {
+  const openTasks = maoState.tasks.filter(task => task.status !== "done");
+  const overdue = openTasks.filter(task => task.dueDate && maoDayDiff(task.dueDate) < 0).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const urgent = openTasks.filter(task => ["Urgente", "Haute"].includes(task.priority)).sort(maoSortTasks);
+  const dueToday = openTasks.filter(task => task.dueDate && maoDayDiff(task.dueDate) === 0).sort(maoSortTasks);
+  const upcoming = openTasks.filter(task => task.dueDate && maoDayDiff(task.dueDate) >= 0).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  document.getElementById("maoTodayOverdue")?.replaceChildren(document.createTextNode(overdue.length));
+  document.getElementById("maoTodayUrgent")?.replaceChildren(document.createTextNode(urgent.length));
+  document.getElementById("maoTodayDue")?.replaceChildren(document.createTextNode(dueToday.length));
+  const nextDeadline = document.getElementById("maoTodayNext");
+  if (nextDeadline) nextDeadline.textContent = upcoming[0] ? maoFormatDueDate(upcoming[0].dueDate) : "—";
+  const dailyItem = maoGetDailyPriority();
+  const dailyTask = dailyItem && maoState.tasks.find(task => task.id === dailyItem.taskId && task.status !== "done");
+  const daily = document.getElementById("maoTodayDailyPriority");
+  if (daily) {
+    daily.innerHTML = dailyTask ? `<p class="mao-focus-main">${maoEscape(dailyTask.title)}</p><p>${maoEscape(maoProjectName(dailyTask.projectId))} · ${maoEscape(dailyTask.category)}</p><div class="mao-focus-actions"><button type="button" onclick="maoOpenDailyPriority()">Ouvrir la tâche</button><button type="button" onclick="maoSetDailyPriority('${maoEscape(dailyTask.id)}')">Retirer</button></div>` : `<p>Aucune priorité définie pour aujourd’hui.</p><p>Utilise le bouton ciblage sur une tâche pour la mettre en avant.</p>`;
+  }
+  const session = document.getElementById("maoTodaySession");
+  if (session) {
+    session.innerHTML = maoActiveSession ? `<p class="mao-focus-main">${maoEscape(maoProjectName(maoActiveSession.projectId))}</p><p>Objectif : ${maoEscape(maoActiveSession.objective)}</p><div class="mao-focus-actions"><button type="button" onclick="switchMaoView('session')"><i class="fas fa-play"></i> Ouvrir la session</button></div>` : `<p>Aucune session en cours.</p><div class="mao-focus-actions"><button type="button" onclick="switchMaoView('session')">Démarrer une session</button></div>`;
+  }
+  const priorityMap = new Map();
+  [...overdue, ...dueToday, ...urgent].forEach(task => priorityMap.set(task.id, task));
+  if (dailyTask) priorityMap.set(dailyTask.id, dailyTask);
+  const priorityTasks = [...priorityMap.values()].sort((a, b) => {
+    const aOverdue = maoDayDiff(a.dueDate) < 0;
+    const bOverdue = maoDayDiff(b.dueDate) < 0;
+    if (aOverdue !== bOverdue) return aOverdue ? -1 : 1;
+    return maoSortTasks(a, b);
+  }).slice(0, 8);
+  const priorityTarget = document.getElementById("maoTodayPriorityTasks");
+  if (priorityTarget) priorityTarget.innerHTML = priorityTasks.map(maoTaskHTML).join("") || `<p class="mao-empty">Aucune priorité pour aujourd’hui. Ajoute une échéance ou une priorité à une tâche.</p>`;
+  const deadlineTarget = document.getElementById("maoTodayDeadlines");
+  if (deadlineTarget) {
+    const deadlineTasks = openTasks.filter(task => task.dueDate).sort((a, b) => a.dueDate.localeCompare(b.dueDate) || maoSortTasks(a, b)).slice(0, 8);
+    deadlineTarget.innerHTML = deadlineTasks.map(maoTaskHTML).join("") || `<p class="mao-empty">Aucune échéance planifiée.</p>`;
+  }
 }
 function maoKanbanCardHTML(task) {
   const priorityClass = task.priority === "Urgente" ? "urgent" : task.priority === "Haute" ? "high" : "";
@@ -2552,6 +2647,7 @@ document.addEventListener("DOMContentLoaded", () => {
   try { maoActiveSession = JSON.parse(localStorage.getItem("sanctuary_mao_active_session") || "null"); maoSessionHistory = JSON.parse(localStorage.getItem("sanctuary_mao_session_history") || "[]"); } catch (_) { maoActiveSession = null; maoSessionHistory = []; }
   if (maoActiveSession?.startedAt) maoStartSessionTicker();
   maoRenderSession();
+  maoRenderToday();
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeMaoTaskForm(); });
   document.getElementById("maoProjectForm")?.addEventListener("submit", e => {
     e.preventDefault(); const f = e.currentTarget;
