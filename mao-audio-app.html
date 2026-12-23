@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0a0f">
   <title>MAO & Audio — Production Control Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9Im1hby1mYXZpY29uLXRpdGxlIj4KICA8dGl0bGUgaWQ9Im1hby1mYXZpY29uLXRpdGxlIj5NQU8gQXVkaW88L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGEwYTBmIi8+CiAgPHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI2MSIgaGVpZ2h0PSI2MSIgcng9IjEyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RmMTYyYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGcgZmlsbD0iI2RmMTYyYiI+CiAgICA8cmVjdCB4PSIxMiIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiByeD0iMi41Ii8+CiAgICA8cmVjdCB4PSIyMSIgeT0iMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjI0IiByeD0iMi41Ii8+CiAgICA8cmVjdCB4PSIzMCIgeT0iMTIiIHdpZHRoPSI1IiBoZWlnaHQ9IjQwIiByeD0iMi41IiBmaWxsPSIjZmY1MzY0Ii8+CiAgICA8cmVjdCB4PSIzOSIgeT0iMjEiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiByeD0iMi41Ii8+CiAgICA8cmVjdCB4PSI0OCIgeT0iMjgiIHdpZHRoPSI1IiBoZWlnaHQ9IjgiIHJ4PSIyLjUiLz4KICA8L2c+Cjwvc3ZnPgo=">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -1678,12 +1679,17 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-workspace { max-width: 1200px; margin: 18px auto 50px; padding: 0 16px 24px; position: relative; z-index: 1; }
 .mao-workspace-header { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:22px; }
 .mao-workspace-header .section-title { margin:5px 0 8px; }
+.mao-brand { display:flex; align-items:center; gap:14px; min-width:0; }
+.mao-brand-mark { width:46px; height:46px; flex:0 0 auto; filter:drop-shadow(0 0 8px rgba(223,22,43,.35)); }
+.mao-brand-copy { min-width:0; }
 .mao-eyebrow { color:var(--accent-color); font:700 .68rem 'Orbitron',sans-serif; letter-spacing:1.6px; margin:0 0 7px; }
 .mao-header-actions { display:flex; gap:8px; flex-wrap:wrap; }
 .mao-header-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:7px; }
 .mao-session-shortcut { border-color:var(--accent-color); background:var(--accent-glow); }
 @media(max-width:650px) {
   .mao-workspace-header { align-items:flex-start; flex-direction:column; gap:12px; }
+  .mao-brand { align-items:flex-start; gap:10px; }
+  .mao-brand-mark { width:38px; height:38px; }
   .mao-header-actions { width:100%; justify-content:flex-start; }
   .mao-header-actions .mao-action-btn { flex:1 1 auto; min-height:40px; padding:9px 10px; font-size:.62rem; }
 }
@@ -1966,10 +1972,24 @@ body.light-mode .tool-btn-gear-mao:hover {
 <div id="view-mao" class="admin-view active-view">
   <div class="mao-workspace">
     <header class="mao-workspace-header">
-      <div>
-        <p class="mao-eyebrow">STUDIO MANAGEMENT SYSTEM // V1.1</p>
-        <h2 class="section-title">PRODUCTION CONTROL CENTER</h2>
-        <p class="section-desc">Un espace de travail organisé autour de tes morceaux, de leurs prochaines actions et de leur avancement.</p>
+      <div class="mao-brand">
+        <svg class="mao-brand-mark" viewBox="0 0 64 64" role="img" aria-labelledby="maoBrandTitle" focusable="false">
+          <title id="maoBrandTitle">Logo MAO Audio</title>
+          <rect width="64" height="64" rx="14" fill="#0a0a0f"/>
+          <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#df162b" stroke-width="3"/>
+          <g fill="#df162b">
+            <rect x="12" y="27" width="5" height="10" rx="2.5"/>
+            <rect x="21" y="20" width="5" height="24" rx="2.5"/>
+            <rect x="30" y="12" width="5" height="40" rx="2.5" fill="#ff5364"/>
+            <rect x="39" y="21" width="5" height="22" rx="2.5"/>
+            <rect x="48" y="28" width="5" height="8" rx="2.5"/>
+          </g>
+        </svg>
+        <div class="mao-brand-copy">
+          <p class="mao-eyebrow">STUDIO MANAGEMENT SYSTEM // V1.1</p>
+          <h2 class="section-title">PRODUCTION CONTROL CENTER</h2>
+          <p class="section-desc">Un espace de travail organisé autour de tes morceaux, de leurs prochaines actions et de leur avancement.</p>
+        </div>
       </div>
       <div class="mao-header-actions">
         <button class="mao-action-btn mao-session-shortcut" type="button" onclick="switchMaoView('session')"><i class="fas fa-stopwatch"></i> SESSION</button>
