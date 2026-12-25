@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0a0f">
   <title>MAO & Audio — Production Control Center</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9Im1hby1mYXZpY29uLXRpdGxlIj4KICA8dGl0bGUgaWQ9Im1hby1mYXZpY29uLXRpdGxlIj5NQU8gQXVkaW88L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGEwYTBmIi8+CiAgPHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI2MSIgaGVpZ2h0PSI2MSIgcng9IjEyLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RmMTYyYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGcgZmlsbD0iI2RmMTYyYiI+CiAgICA8cmVjdCB4PSIxMiIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjEwIiByeD0iMi41Ii8+CiAgICA8cmVjdCB4PSIyMSIgeT0iMjAiIHdpZHRoPSI1IiBoZWlnaHQ9IjI0IiByeD0iMi41Ii8+CiAgICA8cmVjdCB4PSIzMCIgeT0iMTIiIHdpZHRoPSI1IiBoZWlnaHQ9IjQwIiByeD0iMi41IiBmaWxsPSIjZmY1MzY0Ii8+CiAgICA8cmVjdCB4PSIzOSIgeT0iMjEiIHdpZHRoPSI1IiBoZWlnaHQ9IjIyIiByeD0iMi41Ii8+CiAgICA8cmVjdCB4PSI0OCIgeT0iMjgiIHdpZHRoPSI1IiBoZWlnaHQ9IjgiIHJ4PSIyLjUiLz4KICA8L2c+Cjwvc3ZnPgo=">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjQiIHgyPSI2MCI+PHN0b3Agc3RvcC1jb2xvcj0iIzM4YjZlOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M0NGRlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik00IDI0aDhsNS0xMiA3IDI2IDgtMzQgOCA0MCA3LTI4IDUgOGg4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -2012,6 +2012,102 @@ body.light-mode .tool-btn-gear-mao:hover {
 }
 
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style id="mk">
+body{--bg-primary:#0b0e1a;--bg-secondary:#171b2b;--panel-bg:#151929;--card:#1c2134;--text-primary:#eef0fa;--text-muted:#9aa0ba;--accent-color:#a56bf5;--accent-glow:transparent;--border-color:#2e3450;--input-bg:#111524;--mao-accent:#a56bf5;--grad:linear-gradient(90deg,#38b6e8,#c44de0);background:radial-gradient(circle at 0 100%,#0f2a40,transparent 55%),radial-gradient(circle at 100% 100%,#2c1240,transparent 55%),#0b0e1a!important;background-attachment:fixed!important;min-height:100vh}
+body.light-mode{--bg-secondary:#fff;--panel-bg:#f5f6fc;--card:#fff;--text-primary:#1d2238;--text-muted:#636a86;--border-color:#d8dbea;--input-bg:#fff;background:#e6e8f4!important}
+body,body button,body input,body select,body textarea{font-family:Inter,system-ui,sans-serif!important}
+body .page-section{padding:28px 16px!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#view-mao .mao-workspace{max-width:1240px;margin:0 auto!important;padding:0!important;background:var(--panel-bg);border:1px solid var(--border-color);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+#view-mao .mao-workspace>*{margin:18px 20px 0;min-width:0}#view-mao .mao-workspace>:last-child{margin-bottom:14px}
+#view-mao .mao-workspace-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0!important;padding:16px 20px!important;background:none!important;border:0!important;border-bottom:1px solid var(--border-color)!important;border-radius:0;box-shadow:none!important}
+#view-mao .mao-brand-mark,#view-mao .mao-eyebrow,#view-mao .section-desc{display:none}
+#view-mao h2.section-title,#view-mao .mk h3,.mkh{font-family:Orbitron,sans-serif!important;text-transform:uppercase;text-shadow:none;margin:0;font-size:13px!important}
+#view-mao .mao-header-actions{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#view-mao button{background:var(--card);border:1px solid var(--border-color);color:var(--text-primary);box-shadow:none}
+#view-mao .mao-header-actions button{font-size:11px!important;height:32px;min-height:32px;padding:0 10px!important;border-radius:7px;margin:0}
+#mkq{flex:1 1 200px;max-width:280px;height:32px;border-radius:7px;padding:0 10px;font-size:12px}
+#view-mao .mao-panel,#view-mao .mao-focus-card,#view-mao .mao-stat-card,.mao-task-modal-card{background:var(--card)!important;border:1px solid var(--border-color)!important;box-shadow:none!important;border-radius:12px}
+#mkd{display:grid;gap:14px}.mk-k{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.mk-g{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:14px}.mk-l{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mk-w{grid-column:1/-1}
+.mk{background:var(--card);border:1px solid var(--border-color);border-radius:12px;padding:14px;min-width:0}.mk h3{margin-bottom:12px!important}
+.mk-n{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.mk-n i{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}.mk-n small{display:block;color:var(--text-muted);font-size:11px;text-transform:uppercase}.mk-n b{font-size:20px}
+.mk-b{height:5px;border-radius:5px;background:var(--border-color);margin:5px 0 10px}.mk-b u{display:block;height:100%;border-radius:5px;background:var(--grad)}
+.mk-row{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.mk-wave{height:30px;display:flex;align-items:center;gap:2px;margin:12px 0;overflow:hidden}.mk-wave u{flex:1;background:var(--grad);border-radius:2px;opacity:.8}
+#view-mao .mk .go{background:var(--grad);border:0;color:#fff;border-radius:7px;padding:8px 14px;font-weight:600;cursor:pointer}
+.mk-c{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mk-col{border:1px solid var(--border-color);border-radius:9px;padding:10px;font-size:12px}
+.mk-t{display:flex;gap:7px;margin-top:9px}.mk-p{font-size:10px;border:1px solid;border-radius:9px;padding:0 6px;margin-left:auto;height:max-content;color:#d99a16}.mk-p.Haute,.mk-p.Urgente{color:#f0605f}.mk-p.Basse{color:#2fbf85}
+#mkt{font:700 34px Inter,sans-serif;text-align:center;margin:18px 0;font-variant-numeric:tabular-nums}
+#mkn{width:100%;min-height:100px;box-sizing:border-box;border-radius:8px;padding:8px;margin:4px 0 12px}
+#view-mao #mka{width:100%;text-align:left;padding:14px;border-radius:12px;cursor:pointer}
+#mko>summary{color:var(--text-muted);font-size:12px;cursor:pointer;padding:8px 0}
+.mk-logo{text-align:center;font:700 13px Orbitron,sans-serif;margin-bottom:18px}.mk-logo i{display:block;font-size:30px;color:#8f7bf0;margin-bottom:8px}
+@media(min-width:900px){#view-mao .mao-workspace{display:grid;grid-template-columns:190px minmax(0,1fr);align-content:start}
+#view-mao .mao-workspace>*{grid-column:2}
+#view-mao .mao-workspace>.mao-subnav{grid-column:1;grid-row:1/span 12;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;margin:0!important;padding:20px 10px!important;border:0;border-right:1px solid var(--border-color);border-radius:0;background:none}
+#view-mao .mao-subnav .mao-tab{flex:0 0 auto!important;width:100%;height:40px;min-height:0;justify-content:flex-start;gap:10px;padding:10px 12px;margin:0;border:0;background:none;border-radius:8px;font-size:12.5px;text-transform:none}
+#view-mao .mao-subnav .mao-tab.active{background:var(--card);box-shadow:inset 3px 0 var(--accent-color)}}
+@media(max-width:899px){.mk-logo{display:none}}
+@media(max-width:1050px){.mk-g,.mk-c,.mk-l{grid-template-columns:1fr}.mk-k{grid-template-columns:1fr 1fr}}
+</style>
+
+<style id="mk4">
+.mk-logo img{display:block;width:64px;margin:0 auto 8px}
+#view-mao button,.mk,.mk-col{transition:transform .18s,box-shadow .18s,border-color .18s,background-color .18s,filter .18s}
+#view-mao button:active{transform:scale(.97)}
+@media(hover:hover){#view-mao button:hover{transform:translateY(-2px);border-color:#8f7bf0;box-shadow:0 6px 18px rgba(143,123,240,.28)}
+#view-mao .mk:hover{border-color:#8f7bf0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#view-mao .mk-n:hover,#view-mao .mk-col:hover{transform:translateY(-3px);border-color:#8f7bf0}
+#view-mao .go:hover{filter:brightness(1.12)}
+#view-mao .mk:hover .mk-wave u{animation:mkw .9s ease-in-out infinite alternate}.mk-wave u:nth-child(3n){animation-delay:-.3s!important}.mk-wave u:nth-child(3n+1){animation-delay:-.6s!important}}
+@keyframes mkw{to{transform:scaleY(.45)}}
+@keyframes mkin{from{opacity:0;transform:translateY(12px)}}
+@keyframes mkg{from{width:0}}
+#mkd>*,.mk-l>*,.mk-g>aside{animation:mkin .45s ease-out backwards}.mk-l>:nth-child(2),.mk-g>aside{animation-delay:.08s}.mk-l>:nth-child(3){animation-delay:.16s}
+.mk-b u{animation:mkg .8s ease-out}
+@media(prefers-reduced-motion:reduce){#view-mao *{animation:none!important;transition:none!important}}
+@media(min-width:900px){
+body .page-section{padding:12px!important;box-sizing:border-box;min-height:100vh}
+#view-mao .mao-workspace{max-width:none;min-height:calc(100vh - 24px);grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto}
+#view-mao .mao-workspace>.mao-subnav{grid-row:1/span 30}}
+@media(max-width:899px){
+body .page-section{padding:0 0 96px!important}
+#view-mao .mao-workspace{border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}
+#view-mao .mao-workspace>*{margin:14px 12px 0}
+#view-mao .mao-workspace>.mao-subnav{display:none}
+#view-mao .mao-workspace-header{display:grid;grid-template-columns:1fr;gap:10px;padding:14px 12px!important}
+#view-mao h2.section-title{font-size:15px!important;text-align:left}
+#view-mao .mao-brand{justify-content:flex-start}
+#mkq{flex:none;width:100%;max-width:none;height:40px;font-size:16px;box-sizing:border-box}
+#view-mao .mao-header-actions{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+#view-mao .mao-header-actions button{width:100%;height:40px}
+.mk-k{gap:8px!important}.mk-n{padding:10px;gap:8px}.mk-n i{width:30px;height:30px;flex:none}.mk-n b{font-size:17px}
+#view-mao .mao-mobile-nav{margin:0!important;left:8px;right:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;background:var(--panel-bg);border:1px solid var(--border-color);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:1000}
+#view-mao .mao-mobile-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;height:48px;padding:0;margin:0;border:0;border-radius:11px;background:none;font-size:9.5px}
+#view-mao .mao-mobile-tab i{font-size:16px}
+#view-mao .mao-mobile-tab.active{background:linear-gradient(135deg,#38b6e8,#c44de0);color:#fff}}
+</style>
+<style>@media(min-width:900px){#view-mao .mao-workspace{background:linear-gradient(90deg,transparent 209px,var(--border-color) 209px 210px,transparent 210px),var(--panel-bg)}#view-mao .mao-workspace>.mao-subnav{border-right:0}}</style>
+<style id="mk5">@media(min-width:900px){
+#view-mao .mao-workspace>.mao-subnav{align-self:stretch;align-items:stretch;gap:4px;padding:22px 10px 0!important}
+.mk-logo{margin:0 0 26px}
+#view-mao .mao-subnav .mao-tab{display:flex;justify-content:flex-start!important;align-items:center;gap:12px;height:42px;padding:0 14px!important;border:0!important;background:none;box-shadow:none;border-radius:8px;font:500 13.5px Inter,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--text-muted)}
+#view-mao .mao-subnav .mao-tab svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#view-mao .mao-subnav .mao-tab:hover{transform:translateX(3px);color:var(--text-primary);background:var(--card)}
+#view-mao .mao-subnav .mao-tab.active{color:var(--text-primary);background:linear-gradient(90deg,rgba(143,123,240,.22),rgba(143,123,240,.06));box-shadow:inset 3px 0 #8f7bf0}
+.mk-mode{margin:auto -10px 0;padding:16px 20px;border-top:1px solid var(--border-color);display:flex;gap:12px;align-items:center;font-size:12px;color:var(--text-muted);position:sticky;bottom:0}
+.mk-mode svg{width:24px;height:24px;fill:none;stroke:#a56bf5;stroke-width:1.8}
+.mk-mode b{display:block;font-size:15px;color:var(--text-primary);font-variant-numeric:tabular-nums}}
+@media(max-width:899px){.mk-mode{display:none}}</style>
+<style>@media(min-width:900px){#view-mao .mao-workspace{position:relative}#view-mao .mao-workspace>.mao-subnav{position:absolute!important;top:0;bottom:0;left:0;width:210px;box-sizing:border-box;margin:0!important;overflow-y:auto}}</style>
+<style id="mk6">#view-mao .mao-workspace>.mao-task-modal{margin:0!important}
+.mao-task-modal .mao-task-modal-card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);box-sizing:border-box}
+@media(max-height:700px),(max-width:520px){.mao-task-modal-card{padding:14px!important}.mao-task-modal-card form{gap:7px!important}.mao-task-modal-card input:not([type=radio]),.mao-task-modal-card select{padding:7px!important}.mao-task-modal-card label{gap:3px!important}.mao-color-fieldset{padding:6px!important}.mao-color-options label{flex-direction:row!important;justify-content:center;padding:5px 2px!important}.mao-color-swatch{width:14px!important;height:14px!important}}
+@media(max-width:520px){.mao-task-modal-actions{flex-direction:row!important}.mao-task-modal-actions button{flex:1}}
+</style>
+<style id="mk8">.mao-color-options label{position:relative}.mao-task-modal input[type=radio][name]{width:1px!important;height:1px!important;left:0;top:0;margin:0;padding:0}.mao-color-options input{width:1px!important;height:1px!important;margin:0;padding:0}.mao-task-modal .mao-task-modal-card{overflow-x:hidden}</style>
+<style id="mk9">#view-mao .mk-pin{padding:0 4px;height:22px;border-radius:6px;cursor:pointer;opacity:.45}#view-mao .mk-pin[aria-pressed=true]{opacity:1;border-color:#8f7bf0;background:rgba(143,123,240,.25)}</style>
 </head>
 <body>
   <main class="page-section" style="min-height:100vh;padding:1px 0 30px;">
@@ -3137,5 +3233,64 @@ function importMaoData(event) {
   reader.readAsText(file);
 }
   </script>
+<script>
+(()=>{
+const view=document.getElementById('mao-view-accueil'),old=document.createElement('details');
+old.id='mko';old.innerHTML='<summary>Vue détaillée</summary>';old.append(...view.childNodes);
+const d=document.createElement('div');d.id='mkd';view.append(d,old);
+d.innerHTML=`<h2 class="mkh">Dashboard // Vue d’ensemble</h2><div class="mk-k" id="mkk"></div><div class="mk-g"><div class="mk-l">
+<section class="mk" id="mkf"></section><section class="mk"><h3>Projets en cours</h3><div id="mks"></div></section>
+<section class="mk mk-w"><h3>Prochaines actions</h3><div class="mk-c" id="mkc"></div></section></div>
+<aside class="mk"><h3>Focus session</h3><div id="mkt"></div><div class="mk-row" id="mko2"></div><p><label for="mkn">Notes</label></p><textarea id="mkn"></textarea><button class="go" id="mkg"></button></aside></div>
+<button id="mka">⚡ <b>Ajout rapide</b><br><small>Créer une tâche</small></button>`;
+const $=id=>document.getElementById(id),E=maoEscape,n=$('mkn');
+try{n.value=localStorage.getItem('mao_notes')||''}catch(_){}
+n.oninput=()=>{try{localStorage.setItem('mao_notes',n.value)}catch(_){}};
+$('mka').onclick=()=>{const f=$('maoQuickTaskForm');for(let p=f;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;p.hidden=false}f.scrollIntoView({behavior:'smooth',block:'center'})};
+$('mkc').onchange=e=>maoToggleTask(e.target.value,e.target.checked);
+const pill=p=>`<span class="mk-p ${E(p)}">${E(p)}</span>`;
+function draw(){
+const T=maoState.tasks,P=maoState.projects,open=T.filter(t=>t.status!=='done').sort(maoSortTasks),s=maoActiveSession,time=s?maoFormatDuration(Date.now()-s.startedAt):'00:00:00';
+$('mkk').innerHTML=[['Projets actifs',P.length,'folder-open','#a56bf5'],['Tâches en cours',open.length,'clipboard-check','#38b6e8'],['Terminées',T.length-open.length,'check','#2fbf85'],['Timer session',`<span class="mkt">${time}</span>`,'stopwatch','#c44de0']].map(([l,v,i,c])=>`<div class="mk mk-n" style="--c:${c}"><i class="fas fa-${i}"></i><div><small>${l}</small><b>${v}</b></div></div>`).join('');
+const pick=maoGetDailyPriority()?.taskId,t=open.find(x=>x.id===pick)||open[0];
+$('mkf').innerHTML=`<h3>Priorité du jour</h3><small>${t?(t.id===pick?'Choisie par vous':'Suggestion automatique'):''}</small><br><b>${t?E(t.title):'Aucune tâche en attente'}</b><div class="mk-wave">${Array.from({length:60},(_,i)=>`<u style="height:${15+Math.abs(Math.sin(i*1.7)*Math.sin(i/6))*85}%"></u>`).join('')}</div><div class="mk-row">${t?pill(t.priority)+`<button class="go" id="mkv" value="${E(t.id)}">✓ Compléter</button>`:''}</div>`;
+if(t)$('mkv').onclick=()=>maoToggleTask(t.id,true);
+$('mkt').textContent=time;$('mko2').textContent='Objectif : '+(s?.objective||'—');$('mkg').textContent=s?'Gérer la session':'Démarrer une session';
+$('mkc').innerHTML=['Composition','Mixage','Mastering'].map(c=>`<div class="mk-col"><b>${c}</b>${open.filter(t=>t.category===c).slice(0,4).map(t=>`<label class="mk-t"><input type="checkbox" value="${E(t.id)}"><span>${E(t.title)}</span>${pill(t.priority)}<button type="button" class="mk-pin" data-pin="${E(t.id)}" aria-pressed="${maoGetDailyPriority()?.taskId===t.id}" title="Priorité du jour">🎯</button></label>`).join('')||'<p>Aucune tâche</p>'}</div>`).join('');
+$('mks').innerHTML=P.map(p=>{const l=T.filter(t=>t.projectId===p.id),v=l.length?Math.round(l.filter(t=>t.status==='done').length*100/l.length):0;return `<div class="mk-row"><span>${E(p.name)}</span><span>${v}%</span></div><div class="mk-b"><u style="width:${v}%"></u></div>`}).join('')||'<p>Aucun projet pour le moment.</p>';
+}
+const r=maoRender;maoRender=function(){r();draw()};
+const rs=maoRenderSession;maoRenderSession=function(){rs();draw()};
+setInterval(()=>{if(!maoActiveSession)return;const v=maoFormatDuration(Date.now()-maoActiveSession.startedAt);document.querySelectorAll('#mkt,.mkt').forEach(e=>e.textContent=v)},1000);
+$('mkc').addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;e.preventDefault();maoSetDailyPriority(b.dataset.pin);draw()});
+const sp=maoSetDailyPriority;maoSetDailyPriority=function(id){sp(id);draw()};
+$('mkg').onclick=()=>maoToggleSessionModal(true);
+const nav=document.querySelector('.mao-subnav');nav.insertAdjacentHTML('afterbegin','<div class="mk-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0OCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjQiIHgyPSI2MCI+PHN0b3Agc3RvcC1jb2xvcj0iIzM4YjZlOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M0NGRlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik00IDI0aDhsNS0xMiA3IDI2IDgtMzQgOCA0MCA3LTI4IDUgOGg4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=" alt="">MAO & AUDIO</div>');
+const home=nav.querySelector('[data-mao-view="accueil"]');home.innerHTML='<i class="fas fa-house"></i> Tableau de bord';
+const q=document.createElement('input');q.id='mkq';q.placeholder='Rechercher un projet, une tâche…';q.setAttribute('aria-label','Rechercher');
+document.querySelector('.mao-header-actions').before(q);
+q.oninput=()=>{if($('maoGlobalFilters').hidden)maoToggleFilters();$('maoFilterSearch').value=q.value;maoUpdateFiltersFromControls()};
+draw();
+})();
+</script>
+<script>
+(()=>{const nav=document.querySelector('.mao-subnav'),svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const items={accueil:['Tableau de bord','M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'],composition:['Composition','M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],mixage:['Mixage','M5 3v18M12 3v18M19 3v18M3 15h4M10 8h4M17 13h4'],mastering:['Mastering','M2 12h4l3-8 6 16 3-8h4'],projects:['Projets','M3 6h6l2 3h10v10H3z'],resources:['Ressources studio','M4 4v16M9 4v16M14 5l5 15M3 20h18']};
+for(const [k,[label,d]] of Object.entries(items))nav.querySelector(`[data-mao-view="${k}"]`).innerHTML=svg(d)+`<span>${label}</span>`;
+nav.insertAdjacentHTML('beforeend',`<div class="mk-mode">${svg('M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 9v4l2 2M9 2h6')}<div>Mode Session :<b></b></div></div>`);
+const time=nav.querySelector('.mk-mode b'),count=nav.querySelector('[data-mao-view="projects"] span');
+const tick=()=>{time.textContent=maoActiveSession?maoFormatDuration(Date.now()-maoActiveSession.startedAt):'00:00:00';count.textContent=`Projets (${maoState.projects.length})`};
+tick();setInterval(tick,1000)})();
+</script>
+<script id="mk7">
+(()=>{const fit=m=>{const c=m.querySelector('.mao-task-modal-card');if(!c)return;c.style.zoom=1;c.style.maxHeight='none';c.style.width='';
+if(m.hidden)return;const H=innerHeight-24,W=innerWidth-24;
+if(c.offsetHeight>H&&innerWidth>=900)c.style.width=Math.min(900,W)+'px';
+const z=Math.min(1,H/c.offsetHeight);if(z>=.7)c.style.zoom=z;else{c.style.zoom=.7;c.style.maxHeight=H/.7+'px'}};
+document.querySelectorAll('.mao-task-modal').forEach(m=>{let w;const later=()=>{cancelAnimationFrame(w);w=requestAnimationFrame(()=>fit(m))};
+new MutationObserver(later).observe(m,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(later).observe(m,{childList:true,subtree:true,characterData:true});
+m.addEventListener('toggle',later,true);addEventListener('resize',later)})})();
+</script>
 </body>
 </html>
