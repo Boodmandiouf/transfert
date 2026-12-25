@@ -2108,6 +2108,22 @@ body .page-section{padding:0 0 96px!important}
 </style>
 <style id="mk8">.mao-color-options label{position:relative}.mao-task-modal input[type=radio][name]{width:1px!important;height:1px!important;left:0;top:0;margin:0;padding:0}.mao-color-options input{width:1px!important;height:1px!important;margin:0;padding:0}.mao-task-modal .mao-task-modal-card{overflow-x:hidden}</style>
 <style id="mk9">#view-mao .mk-pin{padding:0 4px;height:22px;border-radius:6px;cursor:pointer;opacity:.45}#view-mao .mk-pin[aria-pressed=true]{opacity:1;border-color:#8f7bf0;background:rgba(143,123,240,.25)}</style>
+<style id="mk10">.mk-fold{margin-top:12px;border:1px solid var(--border-color);border-radius:10px;padding:0 14px}
+.mk-fold>summary>span>span{all:unset}.mk-fold>summary{cursor:pointer;padding:11px 0;font-size:12.5px;color:var(--text-muted)}.mk-fold[open]{padding-bottom:12px}
+#mka-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}#mka-list .mao-project-card{opacity:.75}
+.mk-h{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--border-color);font-size:12px}.mk-h small{display:block;color:var(--text-muted)}
+.mk-mlogo{display:none}
+@media(max-width:899px){#view-mao .mao-workspace-header .mao-brand{flex-direction:column;justify-content:center;align-items:center;gap:6px;width:100%;text-align:center}.mk-mlogo{display:block;width:56px}#view-mao .mao-brand h2.section-title{text-align:center;width:100%}}</style>
+<style id="mk13">.mk-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mk-tools button{height:38px;padding:0 14px;border-radius:8px;cursor:pointer}
+#maoProjectDetail :disabled{opacity:.75;cursor:default}
+#view-mao #mko>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:16px 18px;border-radius:12px;font-size:14px;font-weight:700;color:var(--text-primary);border:1px solid #8f7bf0;background:linear-gradient(90deg,rgba(56,182,232,.18),rgba(196,77,224,.18))}
+#mko>summary::-webkit-details-marker{display:none}#mko>summary::after{content:'Afficher ▾';font-size:12px;padding:6px 14px;border-radius:7px;color:#fff;background:linear-gradient(90deg,#38b6e8,#c44de0)}#mko[open]>summary::after{content:'Masquer ▴'}#mko[open]>summary{margin-bottom:12px}</style>
+<style id="mk14">#view-mao #mkg{display:block;margin:4px auto 0}#view-mao .mao-session-actions{justify-content:center}
+#view-mao #mka{text-align:center}#view-mao #mko{margin-top:18px}
+#maoQuickTaskForm button[type=submit],#maoQuickTaskForm .mao-primary-btn{grid-column:1/-1;justify-self:center;align-self:center;display:block;margin-left:auto;margin-right:auto}
+#mkar{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border-radius:14px;border:1px solid var(--border-color);background:var(--card);color:var(--text-primary);box-sizing:border-box}
+#mkar::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}#mkar h3{margin:0 0 4px}#mkar h4{margin:18px 0 6px}
+#mkar footer{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}#mkar button{height:38px;padding:0 18px;border-radius:8px;cursor:pointer}</style>
 </head>
 <body>
   <main class="page-section" style="min-height:100vh;padding:1px 0 30px;">
@@ -3251,13 +3267,13 @@ $('mkc').onchange=e=>maoToggleTask(e.target.value,e.target.checked);
 const pill=p=>`<span class="mk-p ${E(p)}">${E(p)}</span>`;
 function draw(){
 const T=maoState.tasks,P=maoState.projects,open=T.filter(t=>t.status!=='done').sort(maoSortTasks),s=maoActiveSession,time=s?maoFormatDuration(Date.now()-s.startedAt):'00:00:00';
-$('mkk').innerHTML=[['Projets actifs',P.length,'folder-open','#a56bf5'],['Tâches en cours',open.length,'clipboard-check','#38b6e8'],['Terminées',T.length-open.length,'check','#2fbf85'],['Timer session',`<span class="mkt">${time}</span>`,'stopwatch','#c44de0']].map(([l,v,i,c])=>`<div class="mk mk-n" style="--c:${c}"><i class="fas fa-${i}"></i><div><small>${l}</small><b>${v}</b></div></div>`).join('');
+$('mkk').innerHTML=[['Projets actifs',P.filter(p=>p.status!=='Terminé').length,'folder-open','#a56bf5'],['Tâches en cours',open.length,'clipboard-check','#38b6e8'],['Terminées',T.length-open.length,'check','#2fbf85'],['Timer session',`<span class="mkt">${time}</span>`,'stopwatch','#c44de0']].map(([l,v,i,c])=>`<div class="mk mk-n" style="--c:${c}"><i class="fas fa-${i}"></i><div><small>${l}</small><b>${v}</b></div></div>`).join('');
 const pick=maoGetDailyPriority()?.taskId,t=open.find(x=>x.id===pick)||open[0];
 $('mkf').innerHTML=`<h3>Priorité du jour</h3><small>${t?(t.id===pick?'Choisie par vous':'Suggestion automatique'):''}</small><br><b>${t?E(t.title):'Aucune tâche en attente'}</b><div class="mk-wave">${Array.from({length:60},(_,i)=>`<u style="height:${15+Math.abs(Math.sin(i*1.7)*Math.sin(i/6))*85}%"></u>`).join('')}</div><div class="mk-row">${t?pill(t.priority)+`<button class="go" id="mkv" value="${E(t.id)}">✓ Compléter</button>`:''}</div>`;
 if(t)$('mkv').onclick=()=>maoToggleTask(t.id,true);
 $('mkt').textContent=time;$('mko2').textContent='Objectif : '+(s?.objective||'—');$('mkg').textContent=s?'Gérer la session':'Démarrer une session';
 $('mkc').innerHTML=['Composition','Mixage','Mastering'].map(c=>`<div class="mk-col"><b>${c}</b>${open.filter(t=>t.category===c).slice(0,4).map(t=>`<label class="mk-t"><input type="checkbox" value="${E(t.id)}"><span>${E(t.title)}</span>${pill(t.priority)}<button type="button" class="mk-pin" data-pin="${E(t.id)}" aria-pressed="${maoGetDailyPriority()?.taskId===t.id}" title="Priorité du jour">🎯</button></label>`).join('')||'<p>Aucune tâche</p>'}</div>`).join('');
-$('mks').innerHTML=P.map(p=>{const l=T.filter(t=>t.projectId===p.id),v=l.length?Math.round(l.filter(t=>t.status==='done').length*100/l.length):0;return `<div class="mk-row"><span>${E(p.name)}</span><span>${v}%</span></div><div class="mk-b"><u style="width:${v}%"></u></div>`}).join('')||'<p>Aucun projet pour le moment.</p>';
+$('mks').innerHTML=P.filter(p=>p.status!=='Terminé').map(p=>{const l=T.filter(t=>t.projectId===p.id),v=l.length?Math.round(l.filter(t=>t.status==='done').length*100/l.length):0;return `<div class="mk-row"><span>${E(p.name)}</span><span>${v}%</span></div><div class="mk-b"><u style="width:${v}%"></u></div>`}).join('')||'<p>Aucun projet pour le moment.</p>';
 }
 const r=maoRender;maoRender=function(){r();draw()};
 const rs=maoRenderSession;maoRenderSession=function(){rs();draw()};
@@ -3291,6 +3307,59 @@ document.querySelectorAll('.mao-task-modal').forEach(m=>{let w;const later=()=>{
 new MutationObserver(later).observe(m,{attributes:true,attributeFilter:['hidden']});
 new MutationObserver(later).observe(m,{childList:true,subtree:true,characterData:true});
 m.addEventListener('toggle',later,true);addEventListener('resize',later)})})();
+</script>
+<script id="mk11">
+(()=>{const E=maoEscape,list=document.getElementById('maoProjectList'),logo=document.querySelector('.mk-logo img');
+const img=logo.cloneNode();img.className='mk-mlogo';document.querySelector('.mao-workspace-header .mao-brand').prepend(img);
+document.getElementById('maoProjectDetail').insertAdjacentHTML('afterend','<details class="mk-fold"><summary><span>🗄 Archives (<span id="mka-n">0</span>)</span></summary><div id="mka-list"></div></details>');
+const $=id=>document.getElementById(id);
+function archive(){const closed=new Set(maoState.projects.filter(p=>p.status==='Terminé').map(p=>p.id));
+const cards=[...list.querySelectorAll('.mao-project-card')],box=$('mka-list');box.innerHTML='';
+cards.forEach(c=>{const id=(c.getAttribute('onclick')||'').split("'")[1];if(closed.has(id))box.append(c)});
+$('mka-n').textContent=closed.size;if(!closed.size)box.innerHTML='<small>Les projets au statut « Terminé » arrivent ici.</small>'}
+const rp=maoRenderProjects;maoRenderProjects=function(){rp();archive()};
+maoRenderProjects()})();
+</script>
+<script id="mk12">
+(()=>{const KEY='sanctuary_mao_session_history',form=document.getElementById('maoSessionNoteForm');let auto=null;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(maoSessionHistory))}catch(_){}};
+const finish=maoFinishSession;maoFinishSession=function(){if(!maoActiveSession)return;finish();const s=maoPendingSession;
+auto={projectName:maoState.projects.find(p=>p.id===s.projectId)?.name||'Projet supprimé',objective:s.objective,duration:s.duration,dateLabel:new Date(s.endedAt).toLocaleString('fr-FR'),notes:''};
+maoSessionHistory.unshift(auto);maoSessionHistory=maoSessionHistory.slice(0,30);persist();maoRenderSession()};
+form.addEventListener('submit',()=>{if(maoPendingSession){maoSessionHistory=maoSessionHistory.filter(x=>x!==auto);auto=null}},true);
+
+const box=document.getElementById('maoProjectDetail');let editing=null;
+const current=()=>maoState.projects.find(p=>p.id===maoState.selectedProjectId);
+const saveBtn=()=>box.querySelector('.mao-form-grid .mao-primary-btn');
+function decorate(){const p=current(),grid=box.querySelector('.mao-form-grid');if(!p||!grid||box.querySelector('.mk-tools'))return;
+const on=editing===p.id,done=p.status==='Terminé';
+grid.insertAdjacentHTML('afterbegin',`<label class="mao-form-wide" ${on?'':'hidden'}>Nom du projet<input id="mkName" value="${maoEscape(p.name)}"></label>`);
+grid.querySelectorAll('input,select,textarea').forEach(f=>f.disabled=!on);if(saveBtn())saveBtn().hidden=!on;
+grid.insertAdjacentHTML('beforebegin',`<div class="mk-tools"><button type="button" class="mao-action-btn" data-act="edit">${on?'✕ Annuler':'✏️ Modifier la fiche'}</button><button type="button" class="mao-action-btn" data-act="arch">${done?'↩ Restaurer le projet':'🗄 Terminer et archiver'}</button></div>`)}
+box.addEventListener('click',e=>{const p=current();if(!p)return;const act=e.target.closest('[data-act]')?.dataset.act;
+if(act==='edit'){editing=editing===p.id?null:p.id;maoRenderProjects()}
+else if(act==='arch'){const st=document.getElementById('maoDetailStatus');st.disabled=false;st.value=p.status==='Terminé'?'En cours':'Terminé';editing=null;saveBtn().click();maoRender();maoRenderProjects()}
+else if(e.target.closest('.mao-primary-btn')===saveBtn()&&saveBtn()){const n=document.getElementById('mkName')?.value.trim();if(n)p.name=n;editing=null;setTimeout(()=>{maoRender();maoRenderProjects()})}},true);
+const rd=maoRenderProjectDetail;maoRenderProjectDetail=function(){rd();decorate()};
+maoRenderProjects()})();
+</script>
+<script id="mk15">
+(()=>{const E=maoEscape,view=document.getElementById('view-mao'),d=document.createElement('dialog');d.id='mkar';view.append(d);let id=null;
+const row=(a,b,c,e)=>`<div class="mk-h"><span>${E(a)}<small>${E(b||'')}</small></span><span>${E(c||'')}<small>${E(e||'')}</small></span></div>`;
+function open(pid){const p=maoState.projects.find(x=>x.id===pid);if(!p)return;id=pid;
+const T=maoState.tasks.filter(t=>t.projectId===pid),H=maoSessionHistory.filter(h=>h.projectName===p.name),done=T.filter(t=>t.status==='done'),rest=T.filter(t=>t.status!=='done');
+const list=(l,st)=>l.map(t=>row(t.title,t.category,t.priority,st)).join('')||'<small>Aucune.</small>';
+d.innerHTML=`<h3>${E(p.name)}</h3><small>Archivé · ${E(p.bpm?p.bpm+' BPM':'BPM non défini')}${p.key?' · '+E(p.key):''}${p.reference?' · Réf. '+E(p.reference):''}</small>
+<h4>Notes</h4><div style="white-space:pre-wrap;font-size:13px">${E(p.notes||'Aucune note.')}</div>
+<h4>Tâches réalisées (${done.length})</h4>${list(done,'Terminée')}
+${rest.length?`<h4>Tâches non terminées (${rest.length})</h4>${list(rest,'Non terminée')}`:''}
+<h4>Sessions (${H.length})</h4>${H.map(h=>row(h.objective||'Sans objectif',h.notes,h.duration,h.dateLabel)).join('')||'<small>Aucune session enregistrée.</small>'}
+<footer><button type="button" data-x="restore">↩ Restaurer le projet</button><button type="button" data-x="close">Fermer</button></footer>`;
+d.showModal();d.scrollTop=0}
+document.getElementById('mka-list').addEventListener('click',e=>{const c=e.target.closest('.mao-project-card');if(!c)return;e.stopPropagation();e.preventDefault();open((c.getAttribute('onclick')||'').split("'")[1])},true);
+d.addEventListener('click',e=>{const x=e.target.dataset.x;if(e.target===d||x==='close')d.close();if(x==='restore'){d.close();maoState.selectedProjectId=id;maoRenderProjects();document.querySelector('#maoProjectDetail [data-act="arch"]')?.click()}});
+view.addEventListener('click',e=>{if(!e.target.closest('#maoProjectDetail .mao-primary-btn'))return;const p=maoState.projects.find(x=>x.id===maoState.selectedProjectId),n=document.getElementById('mkName')?.value.trim();
+if(p&&n&&n!==p.name){maoSessionHistory.forEach(h=>{if(h.projectName===p.name)h.projectName=n});try{localStorage.setItem('sanctuary_mao_session_history',JSON.stringify(maoSessionHistory))}catch(_){}}},true)})();
 </script>
 </body>
 </html>
