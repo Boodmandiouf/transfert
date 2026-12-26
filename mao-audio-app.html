@@ -1135,7 +1135,6 @@ body.light-mode .go-to-top-btn:hover {
   }
   .cyber-content {
     padding: 10px;
-    border-top: 1px solid #143240;
     color: #cbd5e1;
     overflow-x: auto;
   }
@@ -1333,14 +1332,14 @@ body.light-mode .go-to-top-btn:hover {
 }
 
 .mao-card {
-  background: rgba(0, 255, 204, 0.03);
-  border: 1px solid rgba(0, 255, 204, 0.2);
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   padding: 15px;
 }
 
 .mao-card h4 {
-  color: #00ffcc;
+  color: #782d88;
   margin-top: 0;
   margin-bottom: 10px;
 }
@@ -1468,8 +1467,8 @@ details[open] .mao-main-accordion-content {
 }
 
 .tool-card:hover {
-    border-color: #00ff66;
-    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+    border-color: #8f7bf0;
+    box-shadow: 0 0 15px #372f5d;
     transform: translateY(-2px);
 }
 
@@ -1518,10 +1517,10 @@ body.light-mode .tool-card {
 }
 
 .tool-btn:hover {
-    background: rgba(0, 255, 102, 0.1);
-    border-color: #00ff66;
-    color: #00ff66;
-    box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+    background: #372f5d7b;
+    border-color: #8f7bf0;
+    color: #8f7bf0;
+    box-shadow: 0 0 10px 0 0 15px #372f5d
 }
 
 body.light-mode .tool-btn {
@@ -1666,7 +1665,7 @@ body.light-mode .tool-btn-gear-mao:hover {
 }
 
 .dashed-tool-footer {
-    border-top: 1px dashed rgba(223, 22, 43, 0.15);
+    border-top: 1px dashed #a56bf585;
     padding-top: 15px;
     margin-top: 15px;
     text-align: left;
@@ -2054,7 +2053,8 @@ body .page-section{padding:28px 16px!important;margin:0!important;background:non
 
 <style id="mk4">
 .mk-logo img{display:block;width:64px;margin:0 auto 8px}
-#view-mao button,.mk,.mk-col{transition:transform .18s,box-shadow .18s,border-color .18s,background-color .18s,filter .18s}
+#view-mao button,.mk,.mk-col{transition:transform .18s,box-shadow .18s,border-color .18s,background-color .18s,filter .18s; border-radius: 7px;
+    padding: 10px}
 #view-mao button:active{transform:scale(.97)}
 @media(hover:hover){#view-mao button:hover{transform:translateY(-2px);border-color:#8f7bf0;box-shadow:0 6px 18px rgba(143,123,240,.28)}
 #view-mao .mk:hover{border-color:#8f7bf0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -2384,15 +2384,409 @@ body .page-section{padding:0 0 96px!important}
 
     <section class="mao-view" id="mao-view-resources">
       <div class="mao-section-intro"><p class="mao-eyebrow">05 // BASE DE CONNAISSANCES</p><h3>Ressources studio</h3><p>Les mémos techniques restent disponibles, mais ne remplacent plus la gestion des productions.</p></div>
-      <details class="mao-resource-accordion" open><summary><i class="fas fa-wave-square"></i> Mémento des fréquences — repères de mixage</summary>
+      <details class="mao-resource-accordion"><summary><i class="fa-solid fa-box-archive"></i> Outils & Guides</summary>
         <div class="mao-frequency-grid">
-          <article><h4>Kick & basse</h4><p><b>20–60 Hz :</b> sub et profondeur.</p><p><b>60–100 Hz :</b> punch et rondeur.</p><p><b>200–400 Hz :</b> zone parfois boueuse.</p><p><b>3–5 kHz :</b> attaque et définition.</p></article>
-          <article><h4>Voix</h4><p><b>Sous 80–100 Hz :</b> bruits et souffles à contrôler.</p><p><b>200–300 Hz :</b> chaleur et corps.</p><p><b>1–2,5 kHz :</b> nasalité / présence.</p><p><b>Au-dessus de 10 kHz :</b> air et brillance.</p></article>
-          <article><h4>Guitares & synthés</h4><p><b>150–300 Hz :</b> bas-médiums parfois encombrés.</p><p><b>400–600 Hz :</b> effet de boîte possible.</p><p><b>2–4 kHz :</b> mordant et présence.</p></article>
-        </div><p class="mao-resource-note">Ces plages sont des points de repère issus de ton mémento actuel, pas des règles fixes : décide toujours à l'écoute.</p>
+
+          <!-- Carte 2.1 : Drum Labo -->
+            <div class="tool-card" data-category="GUIDE" data-keywords="synth parcours progressif synthèse timbres presets hors ligne svg">
+              <div class="tool-card-header">
+                <div class="tool-card-top">
+                  <span class="resource-tag tool-tag-media">AIDE</span>
+                  <div class="cyber-tool-icon">
+                    <i class="fa-solid fa-drum"></i>
+                  </div>
+                </div>
+                <h4>Drums Labo</h4>
+                <p>Tous savoir sur les drums</p>
+              </div>
+              <div class="dashed-tool-footer">
+                <a href="labo_drum.html" target="_blank" class="tool-btn">
+                  ACCÉDER WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Carte 2.1 : Basse / Kick -->
+            <div class="tool-card" data-category="GUIDE" data-keywords="synth parcours progressif synthèse timbres presets hors ligne svg">
+              <div class="tool-card-header">
+                <div class="tool-card-top">
+                  <span class="resource-tag tool-tag-media">GUIDE</span>
+                  <div class="cyber-tool-icon">
+                    <i class="fa-solid fa-drum"></i>
+                  </div>
+                </div>
+                <h4>Kick / Basse</h4>
+                <p>Un guide pratique pour approcher la sensation de batterie massive, sèche, agressive et cinématique</p>
+              </div>
+              <div class="dashed-tool-footer">
+                <a href="synthese_kick_basse.html" target="_blank" class="tool-btn">
+                  ACCÉDER WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+
+          <!-- Carte 2.1 : Guide Drums Carpenter Brut -->
+            <div class="tool-card" data-category="GUIDE" data-keywords="synth parcours progressif synthèse timbres presets hors ligne svg">
+              <div class="tool-card-header">
+                <div class="tool-card-top">
+                  <span class="resource-tag tool-tag-media">GUIDE</span>
+                  <div class="cyber-tool-icon">
+                    <i class="fa-solid fa-drum"></i>
+                  </div>
+                </div>
+                <h4>Drums Carpenter Brut</h4>
+                <p>Un guide pratique pour approcher la sensation de batterie massive, sèche, agressive et cinématique</p>
+              </div>
+              <div class="dashed-tool-footer">
+                <a href="app_admin/doc/guide_drums_darkwave.html" target="_blank" class="tool-btn">
+                  ACCÉDER WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+
+          <!-- Carte 2.2 : Guide Drums Justice -->
+            <div class="tool-card" data-category="GUIDE" data-keywords="synth parcours progressif synthèse timbres presets hors ligne svg">
+              <div class="tool-card-header">
+                <div class="tool-card-top">
+                  <span class="resource-tag tool-tag-media">GUIDE</span>
+                  <div class="cyber-tool-icon">
+                    <i class="fa-solid fa-drum"></i>
+                  </div>
+                </div>
+                <h4>Drums Justice</h4>
+                <p>Un guide pratique interractif pour la méthode Justice ✝️</p>
+              </div>
+              <div class="dashed-tool-footer">
+                <a href="app_admin/doc/guide_interactif_simulateur_audio_drums_fa_on_justice_ableton_live_edition.html" target="_blank" class="tool-btn">
+                  ACCÉDER WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+
+          <!-- Carte 2 : Synth -->
+            <div class="tool-card" data-category="GUIDE" data-keywords="synth parcours progressif synthèse timbres presets hors ligne svg">
+              <div class="tool-card-header">
+                <div class="tool-card-top">
+                  <span class="resource-tag tool-tag-media">GUIDE</span>
+                  <div class="cyber-tool-icon">
+                    <i class="fa-solid fa-file-audio"></i>
+                  </div>
+                </div>
+                <h4>Synth</h4>
+                <p>Un parcours progressif en français : les fondamentaux de la synthèse, la lecture des timbres, la construction de presets et des approfondissements.</p>
+              </div>
+              <div class="dashed-tool-footer">
+                <a href="app_admin/doc/Cours_interactifs_de_synthèse_sonore.html" target="_blank" class="tool-btn">
+                  ACCÉDER WEB <i class="fas fa-external-link-alt"></i>
+                </a>
+              </div>
+            </div>
+        </div>
       </details>
-      <details class="mao-resource-accordion"><summary><i class="fas fa-keyboard"></i> Raccourcis Ableton Live 12</summary>
-        <div class="mao-shortcut-grid"><p><b>Tab</b> — Session / Arrangement</p><p><b>Ctrl/Cmd + D</b> — Dupliquer</p><p><b>Ctrl/Cmd + E</b> — Diviser le clip</p><p><b>Ctrl/Cmd + J</b> — Consolider</p><p><b>Ctrl/Cmd + Z</b> — Annuler</p><p><b>Ctrl/Cmd + R</b> — Renommer</p><p><b>Ctrl/Cmd + 1 / 2</b> — Grille plus fine / large</p><p><b>Ctrl/Cmd + 4</b> — Magnétisme</p><p><b>Ctrl/Cmd + L</b> — Activer la boucle</p></div>
+      <details class="mao-resource-accordion">
+              <summary><strong style="display: contents;"><i class="fas fa-keyboard"></i> Ableton — Raccourcis</strong></summary>
+              <div class="cyber-content">
+                <p class="section-desc" style="margin-bottom: 10px;">
+                  Raccourcis essentiels et avancés, édition MIDI, audio, navigation et manipulations à la souris pour Ableton Live 12.
+                  Windows : Ctrl / Alt — Mac : Cmd / Option.
+                </p>
+
+                <div class="mao-checklist-grid">
+
+                  <!-- NAVIGATION -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-compass"></i> Navigation & Interface</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Tab :</strong> Basculer entre Session et Arrangement.</span></li>
+                      <li><span><strong>Shift + Tab ou F12 :</strong> Basculer entre fenêtre Clip et Périphériques.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + W :</strong> Commuter la seconde fenêtre.</span></li>
+                      <li><span><strong>F11 (Windows) / Ctrl + Cmd + F (Mac) :</strong> Plein écran.</span></li>
+                      <li><span><strong>Q :</strong> Activer le remplacement à chaud (Hot-Swap).</span></li>
+                      <li><span><strong>D :</strong> Basculer vers le Drum Rack ou le dernier Pad sélectionné.</span></li>
+                      <li><span><strong>Ctrl + Alt / Cmd + Option + B :</strong> Afficher ou masquer le navigateur.</span></li>
+                      <li><span><strong>Ctrl + Alt / Cmd + Option + M :</strong> Afficher ou masquer le mélangeur.</span></li>
+                      <li><span><strong>Ctrl + Alt / Cmd + Option + I :</strong> Afficher ou masquer Entrées/Sorties.</span></li>
+                      <li><span><strong>Ctrl + Alt / Cmd + Option + S :</strong> Afficher ou masquer les départs (Sends).</span></li>
+                      <li><span><strong>Ctrl + Alt / Cmd + Option + O :</strong> Afficher ou masquer la Vue générale.</span></li>
+                      <li><span><strong>Alt / Option + 1 à 8 :</strong> Donner le focus clavier aux différentes zones de Live.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- EDITION -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-cut"></i> Édition & Arrangement</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Ctrl / Cmd + X :</strong> Couper.</span></li>
+                      <li><span><strong>Ctrl / Cmd + C :</strong> Copier.</span></li>
+                      <li><span><strong>Ctrl / Cmd + V :</strong> Coller.</span></li>
+                      <li><span><strong>Ctrl / Cmd + D :</strong> Dupliquer.</span></li>
+                      <li><span><strong>Ctrl / Cmd + E :</strong> Diviser le clip à la sélection temporelle.</span></li>
+                      <li><span><strong>Ctrl / Cmd + J :</strong> Consolider la sélection en un clip.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Z :</strong> Annuler.</span></li>
+                      <li><span><strong>Ctrl + Y (Windows) / Cmd + Shift + Z (Mac) :</strong> Rétablir.</span></li>
+                      <li><span><strong>Ctrl / Cmd + R :</strong> Renommer l'élément sélectionné.</span></li>
+                      <li><span><strong>Ctrl / Cmd + A :</strong> Tout sélectionner.</span></li>
+                      <li><span><strong>Suppr :</strong> Supprimer la sélection.</span></li>
+                      <li><span><strong>0 :</strong> Désactiver ou réactiver le clip ou la piste sélectionnée selon le contexte.</span></li>
+                      <li><span><strong>R :</strong> Inverser le clip audio sélectionné (Reverse).</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- GRILLE -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-border-all"></i> Grille & Magnétisme</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Ctrl / Cmd + 1 :</strong> Rendre la grille plus fine.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 2 :</strong> Rendre la grille plus large.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 3 :</strong> Activer la grille ternaire (triolets).</span></li>
+                      <li><span><strong>Ctrl / Cmd + 4 :</strong> Activer ou désactiver le magnétisme.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 5 :</strong> Basculer entre grille fixe et grille adaptative.</span></li>
+                      <li><span><strong>Alt (Windows) / Cmd (Mac) pendant un déplacement :</strong> Déplacer sans magnétisme.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 6 :</strong> Quantification globale à la double-croche.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 7 :</strong> Quantification globale à la croche.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 8 :</strong> Quantification globale à la noire.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 9 :</strong> Quantification globale à la mesure.</span></li>
+                      <li><span><strong>Ctrl / Cmd + 0 :</strong> Désactiver la quantification globale.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- TEMPS -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-arrows-alt-h"></i> Édition Temporelle</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Ctrl / Cmd + I :</strong> Insérer du silence dans l'Arrangement.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + X :</strong> Couper une zone temporelle.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + V :</strong> Coller une zone temporelle.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + D :</strong> Dupliquer une zone temporelle.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + Suppr :</strong> Supprimer une zone temporelle.</span></li>
+                      <li><span><strong>Ctrl / Cmd + L :</strong> Activer ou désactiver la boucle.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + L :</strong> Sélectionner le contenu de la boucle.</span></li>
+                      <li><span><strong>Flèches gauche / droite :</strong> Décaler la sélection dans le temps.</span></li>
+                      <li><span><strong>Ctrl / Cmd + flèches gauche / droite :</strong> Ajuster la longueur de la boucle.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- MIDI -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-music"></i> MIDI & Piano Roll</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Ctrl / Cmd + A :</strong> Sélectionner toutes les notes.</span></li>
+                      <li><span><strong>Ctrl / Cmd + U :</strong> Quantifier les notes sélectionnées.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + U :</strong> Ouvrir les réglages de quantification.</span></li>
+                      <li><span><strong>Ctrl / Cmd + E :</strong> Découper les notes sélectionnées sur la grille ou à la sélection temporelle.</span></li>
+                      <li><span><strong>E + clic :</strong> Scinder une note à l'endroit du clic.</span></li>
+                      <li><span><strong>E + glisser :</strong> Scinder puis déplacer la partie créée.</span></li>
+                      <li><span><strong>Ctrl / Cmd + J :</strong> Joindre les notes sélectionnées.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + A :</strong> Inverser la sélection de notes.</span></li>
+                      <li><span><strong>Ctrl / Cmd + G :</strong> Grouper les notes (Tout jouer).</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + G :</strong> Dégrouper les notes.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Alt / Option + J :</strong> Ajuster les notes à la plage temporelle.</span></li>
+                      <li><span><strong>K :</strong> Activer ou désactiver la mise en évidence de la gamme.</span></li>
+                      <li><span><strong>B :</strong> Activer ou désactiver le mode Dessin.</span></li>
+                      <li><span><strong>Z / X :</strong> Zoomer sur la sélection ou revenir à la vue précédente.</span></li>
+                      <li><span><strong>W / H :</strong> Ajuster le contenu à la largeur ou à la hauteur de l'éditeur.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- VELOCITY -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-sliders-h"></i> Vélocité & Chance</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Alt (Windows) / Cmd (Mac) + glisser :</strong> Modifier la dynamique des notes MIDI.</span></li>
+                      <li><span><strong>Ctrl / Cmd + flèche haut / bas :</strong> Ajuster la vélocité des notes sélectionnées.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + flèche haut / bas :</strong> Ajuster la déviation de vélocité.</span></li>
+                      <li><span><strong>Ctrl + Alt (Windows) / Cmd + Option (Mac) + flèche haut / bas :</strong> Ajuster la Chance des notes sélectionnées.</span></li>
+                      <li><span><strong>Entrer une valeur de 0 à 127 puis Entrée :</strong> Définir la vélocité de la sélection.</span></li>
+                      <li><span><strong>Glisser un marqueur Velocity :</strong> Modifier la vélocité d'une note dans la lane dédiée.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- AUDIO -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-wave-square"></i> Audio & Clips</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>R :</strong> Inverser le clip audio sélectionné.</span></li>
+                      <li><span><strong>F :</strong> Afficher momentanément les poignées de fondu.</span></li>
+                      <li><span><strong>Ctrl + Alt (Windows) / Cmd + Option (Mac) + F :</strong> Créer un fondu ou un fondu enchaîné.</span></li>
+                      <li><span><strong>Ctrl + Alt + Suppr (Windows) / Cmd + Option + Suppr (Mac) :</strong> Supprimer les fondus sélectionnés.</span></li>
+                      <li><span><strong>Shift + Alt (Windows) / Shift + Option (Mac) + glisser :</strong> Déplacer la forme d'onde dans le clip.</span></li>
+                      <li><span><strong>Shift + glisser dans la barre de titre :</strong> Étirer un clip soumis au Warp.</span></li>
+                      <li><span><strong>Shift + Alt / Option + glisser dans la barre de titre :</strong> Sélectionner du temps dans le clip.</span></li>
+                      <li><span><strong>Ctrl / Cmd + B :</strong> Bouncer la sélection dans une nouvelle piste.</span></li>
+                      <li><span><strong>Ctrl + Alt + V (Windows) / Cmd + Option + V (Mac) :</strong> Coller l'audio bouncé.</span></li>
+                      <li><span><strong>Ctrl + Alt + Shift + F (Windows) / Cmd + Option + Shift + F (Mac) :</strong> Geler ou dégeler les pistes.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- ZOOM -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-search"></i> Zoom & Affichage</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Z :</strong> Zoomer sur la sélection temporelle dans l'Arrangement ou le clip.</span></li>
+                      <li><span><strong>X :</strong> Revenir à la vue précédente après le zoom sur sélection.</span></li>
+                      <li><span><strong>W :</strong> Adapter le contenu à la largeur de la vue.</span></li>
+                      <li><span><strong>H :</strong> Adapter le contenu à la hauteur de la vue.</span></li>
+                      <li><span><strong>Ctrl / Cmd + + :</strong> Zoom avant dans la fenêtre.</span></li>
+                      <li><span><strong>Ctrl / Cmd + - :</strong> Zoom arrière dans la fenêtre.</span></li>
+                      <li><span><strong>+ / - :</strong> Zoom horizontal sur la règle temporelle.</span></li>
+                      <li><span><strong>Alt + / - (Windows) / Option + / - (Mac) :</strong> Ajuster la hauteur des pistes sélectionnées.</span></li>
+                      <li><span><strong>Ctrl + Alt (Windows) / Cmd + Option (Mac) + glisser :</strong> Faire défiler l'affichage horizontalement dans l'Arrangement.</span></li>
+                      <li><span><strong>Ctrl + Shift + F (Windows) / Option + Shift + F (Mac) :</strong> Faire défiler l'écran pour suivre la lecture.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- PISTES -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-layer-group"></i> Pistes & Groupes</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Ctrl / Cmd + T :</strong> Insérer une piste audio.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + T :</strong> Insérer une piste MIDI.</span></li>
+                      <li><span><strong>Ctrl + Alt + T (Windows) / Cmd + Option + T (Mac) :</strong> Insérer une piste de retour.</span></li>
+                      <li><span><strong>Ctrl / Cmd + G :</strong> Grouper les pistes ou périphériques sélectionnés.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + G :</strong> Dégrouper les pistes ou périphériques.</span></li>
+                      <li><span><strong>U :</strong> Replier ou déployer les pistes sélectionnées.</span></li>
+                      <li><span><strong>Alt + U (Windows) / Option + U (Mac) :</strong> Déployer toutes les pistes.</span></li>
+                      <li><span><strong>+ / - :</strong> Afficher ou masquer les pistes groupées.</span></li>
+                      <li><span><strong>C :</strong> Armer les pistes sélectionnées.</span></li>
+                      <li><span><strong>S :</strong> Mettre les pistes sélectionnées en solo.</span></li>
+                      <li><span><strong>0 :</strong> Désactiver ou réactiver la piste sélectionnée.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- SESSION -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-th"></i> Vue Session & Clips</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Entrée :</strong> Lancer le clip ou slot sélectionné.</span></li>
+                      <li><span><strong>Ctrl / Cmd + E :</strong> Ajouter ou supprimer un bouton Stop dans un slot.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Entrée :</strong> Arrêter les clips de la piste via le slot sélectionné.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + M :</strong> Insérer un clip MIDI.</span></li>
+                      <li><span><strong>Ctrl / Cmd + I :</strong> Insérer une scène.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + I :</strong> Insérer une scène capturée.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + C :</strong> Capture MIDI.</span></li>
+                      <li><span><strong>Shift + Entrée :</strong> Activer ou désactiver les Actions Suivantes des clips sélectionnés.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + Entrée :</strong> Créer une chaîne d'Actions Suivantes.</span></li>
+                      <li><span><strong>Flèches haut / bas :</strong> Passer d'une scène à l'autre.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- DEVICES -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-plug"></i> Devices & Plugins</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Q :</strong> Activer le Hot-Swap du périphérique sélectionné.</span></li>
+                      <li><span><strong>Entrée :</strong> Charger le périphérique sélectionné depuis le navigateur.</span></li>
+                      <li><span><strong>Ctrl / Cmd + G :</strong> Grouper les périphériques sélectionnés.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + G :</strong> Dégrouper les périphériques.</span></li>
+                      <li><span><strong>Alt (Windows) / Option (Mac) + clic sur Activate :</strong> Activer ou désactiver tous les périphériques d'un groupe.</span></li>
+                      <li><span><strong>Ctrl + Alt + P (Windows) / Cmd + Option + P (Mac) :</strong> Afficher ou masquer la fenêtre du plugin.</span></li>
+                      <li><span><strong>P :</strong> Comparer A/B en échangeant l'état du périphérique.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- TRANSPORT -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-play"></i> Transport & Lecture</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Espace :</strong> Lecture / arrêt.</span></li>
+                      <li><span><strong>Shift + Espace :</strong> Continuer la lecture depuis le point d'arrêt.</span></li>
+                      <li><span><strong>Ctrl + Espace (Windows) / Option + Espace (Mac) :</strong> Arrêter la lecture à la fin de la sélection.</span></li>
+                      <li><span><strong>F9 :</strong> Enregistrer.</span></li>
+                      <li><span><strong>Shift + F9 :</strong> Armer l'enregistrement dans l'Arrangement.</span></li>
+                      <li><span><strong>Ctrl + Shift + F9 (Windows) / Cmd + Shift + F9 (Mac) :</strong> Enregistrer dans la Vue Session.</span></li>
+                      <li><span><strong>F10 :</strong> Retour à l'Arrangement.</span></li>
+                      <li><span><strong>O :</strong> Activer ou désactiver le métronome.</span></li>
+                      <li><span><strong>Home :</strong> Revenir au début de l'Arrangement.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- SOURIS -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-mouse-pointer"></i> Manipulations à la Souris</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Shift + clic ou glisser :</strong> Ajouter des éléments à une sélection.</span></li>
+                      <li><span><strong>Ctrl (Windows) / Cmd (Mac) + clic :</strong> Ajouter des éléments non adjacents à la sélection.</span></li>
+                      <li><span><strong>Ctrl (Windows) / Option (Mac) + glisser une note MIDI :</strong> Copier la note à un nouvel emplacement.</span></li>
+                      <li><span><strong>Alt (Windows) / Cmd (Mac) + glisser :</strong> Déplacer sans magnétisme de grille.</span></li>
+                      <li><span><strong>Shift + glisser :</strong> Étendre une sélection à plusieurs clips ou pistes.</span></li>
+                      <li><span><strong>Alt (Windows) / Option (Mac) + glisser une enveloppe sélectionnée :</strong> Modifier cette portion indépendamment du reste.</span></li>
+                      <li><span><strong>Glisser le bord d'une note MIDI :</strong> Modifier sa durée.</span></li>
+                      <li><span><strong>Glisser une note MIDI :</strong> Modifier sa position et sa hauteur.</span></li>
+                      <li><span><strong>Alt (Windows) / Cmd (Mac) + glisser dans l'éditeur MIDI :</strong> Modifier la dynamique des notes.</span></li>
+                      <li><span><strong>Shift + Alt / Option + glisser la forme d'onde :</strong> Déplacer le contenu audio dans le clip.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- FICHIERS -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-file-export"></i> Sauvegarde & Export</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>Ctrl / Cmd + S :</strong> Sauvegarder le Set.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + S :</strong> Sauvegarder sous...</span></li>
+                      <li><span><strong>Ctrl / Cmd + N :</strong> Créer un nouveau Set.</span></li>
+                      <li><span><strong>Ctrl / Cmd + O :</strong> Ouvrir un Set.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + R :</strong> Exporter Audio/Vidéo.</span></li>
+                      <li><span><strong>Ctrl / Cmd + Shift + E :</strong> Exporter un fichier MIDI.</span></li>
+                    </ul>
+                  </div>
+
+                  <!-- AUTOMATION -->
+                  <div class="mao-card">
+                    <h4><i class="fas fa-magic"></i> Automation & Outils rapides</h4>
+                    <ul class="mao-list">
+                      <li><span><strong>A :</strong> Activer ou désactiver le mode Automation dans l'Arrangement.</span></li>
+                      <li><span><strong>B :</strong> Activer ou désactiver le mode Dessin.</span></li>
+                      <li><span><strong>S :</strong> Activer ou désactiver le Solo de la piste sélectionnée.</span></li>
+                      <li><span><strong>Z :</strong> Zoomer sur la sélection de l'Arrangement.</span></li>
+                      <li><span><strong>F1 à F8 :</strong> Activer ou désactiver les huit premières pistes.</span></li>
+                      <li><span><strong>Maintenir une touche de raccourci :</strong> Certains modes peuvent être activés momentanément puis revenir à leur état précédent au relâchement.</span></li>
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+      </details>
+      <!-- BLOC : MÉMENTO DES FRÉQUENCES CLÉS -->
+      <details class="mao-resource-accordion" >
+        <summary><strong style="display: contents;"><i class="fas fa-wave-square"></i> Mémento des Fréquences Clés (Mix EQ)</strong></summary>
+        <div class="cyber-content">
+          <p class="section-desc" style="margin-bottom: 10px;">
+            Guide rapide des zones de fréquences à traiter, nettoyer ou booster pour chaque instrument principal.
+          </p>
+
+          <div class="mao-checklist-grid">
+
+            <div class="mao-card">
+              <h4><i class="fas fa-drum"></i> Kick & Basse (Low End)</h4>
+              <ul class="mao-list">
+                <li><span><strong>Sub (20 - 60 Hz) :</strong> Poids et profondeur (attention au rumble).</span></li>
+                <li><span><strong>Punch (60 - 100 Hz) :</strong> Impact du kick et rondeur de la basse.</span></li>
+                <li><span><strong>Boxiness (200 - 400 Hz) :</strong> Zone "carton" ou boueuse à creuser pour nettoyer le bas du mix.</span></li>
+                <li><span><strong>Click / Définition (3 - 5 kHz) :</strong> Attaque du batteur de kick pour percer dans le mix.</span></li>
+              </ul>
+            </div>
+
+            <div class="mao-card">
+              <h4><i class="fas fa-microphone"></i> Voix (Vocals)</h4>
+              <ul class="mao-list">
+                <li><span><strong>Low Cut (< 80-100 Hz) :</strong> Nettoyer les bruits de manipulation et souffles de micro.</span></li>
+                <li><span><strong>Chaleur (200 - 300 Hz) :</strong> Corps de la voix (à alléger si trop lourd).</span></li>
+                <li><span><strong>Nasalité / Présence (1 - 2.5 kHz) :</strong> Zone agressive à doser avec subtilité.</span></li>
+                <li><span><strong>Air & Brillance (> 10 kHz) :</strong> Ouverture, clarté et modernité.</span></li>
+              </ul>
+            </div>
+
+            <div class="mao-card">
+              <h4><i class="fas fa-guitar"></i> Guitares & Synthés</h4>
+              <ul class="mao-list">
+                <li><span><strong>Mud (150 - 300 Hz) :</strong> Conflit fréquent entre guitares rythmiques et claviers.</span></li>
+                <li><span><strong>Boxy (400 - 600 Hz) :</strong> Effet de boîte acoustique typique des prises de guitare.</span></li>
+                <li><span><strong>Mordant (2 - 4 kHz) :</strong> Présence et tranchant des riffs et leads.</span></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
       </details>
       <details class="mao-resource-accordion"><summary><i class="fas fa-list-check"></i> Modèles de checklists</summary><p>Les boutons de modèles dans Composition, Mixage et Mastering ajoutent des tâches à un projet sélectionné. Les tâches créées sont ensuite modifiables individuellement.</p></details>
     </section>
