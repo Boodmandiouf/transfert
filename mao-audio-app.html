@@ -1943,7 +1943,14 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-task-row[data-task-color="amber"] { --task-accent:#ffc45c; }
 .mao-task-row[data-task-color="coral"] { --task-accent:#ff7f8a; }
 .mao-task-row .mao-task-title { text-shadow:0 0 10px color-mix(in srgb, var(--task-accent) 18%, transparent); }
-.mao-task-row .mao-task-color-pill { color:var(--task-accent); border-color:color-mix(in srgb, var(--task-accent) 55%, transparent); }
+.mao-notes-toolbar { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
+.mao-notes-editor { min-height:120px; max-height:240px; overflow:auto; padding:10px 12px; border:1px solid var(--border-color); border-radius:4px; background:var(--input-bg); color:var(--text-primary); font:inherit; }
+.mao-notes-editor:focus { outline:2px solid var(--accent-color); }
+.mao-notes-editor:empty::before { content:attr(data-placeholder); color:var(--text-muted); pointer-events:none; }
+.mao-notes-editor ul,.mao-notes-editor ol { margin:6px 0; padding-left:20px; }
+.mao-task-note-preview { display:flex; align-items:center; gap:6px; margin-top:6px; padding:0; border:0; background:none; color:var(--text-muted); font:inherit; font-size:.78rem; text-align:left; cursor:pointer; }
+.mao-task-note-preview:hover { color:var(--accent-color); }
+.mao-note-indicator { color:var(--accent-color); }
 .mao-task-modal[hidden] { display:none; }
 .mao-task-modal { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:16px; }
 .mao-task-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); }
@@ -2801,6 +2808,17 @@ body .page-section{padding:0 0 96px!important}
           <label>Catégorie<select name="category"><option>Composition</option><option>Mixage</option><option>Mastering</option><option>Projet</option></select></label>
           <label>Priorité<select name="priority"><option value="Basse">Basse</option><option value="Normale" selected>Normale</option><option value="Haute">Haute</option><option value="Urgente">Urgente</option></select></label>
           <label>Échéance (facultatif)<input name="dueDate" type="date"></label>
+          <label class="mao-form-wide">Notes
+            <div class="mao-notes-toolbar" role="toolbar" aria-label="Formatage des notes">
+              <button type="button" class="mao-icon-btn" onclick="maoFormatNotes('bold')" onmousedown="event.preventDefault()" title="Gras" aria-label="Gras"><i class="fas fa-bold"></i></button>
+              <button type="button" class="mao-icon-btn" onclick="maoFormatNotes('italic')" onmousedown="event.preventDefault()" title="Italique" aria-label="Italique"><i class="fas fa-italic"></i></button>
+              <button type="button" class="mao-icon-btn" onclick="maoFormatNotes('underline')" onmousedown="event.preventDefault()" title="Souligné" aria-label="Souligné"><i class="fas fa-underline"></i></button>
+              <button type="button" class="mao-icon-btn" onclick="maoFormatNotes('insertUnorderedList')" onmousedown="event.preventDefault()" title="Liste à puces" aria-label="Liste à puces"><i class="fas fa-list-ul"></i></button>
+              <button type="button" class="mao-icon-btn" onclick="maoFormatNotes('removeFormat')" onmousedown="event.preventDefault()" title="Effacer le formatage" aria-label="Effacer le formatage"><i class="fas fa-eraser"></i></button>
+            </div>
+            <div id="maoTaskNotesEditor" class="mao-notes-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Notes de la tâche" data-placeholder="Ajouter des notes..."></div>
+            <textarea name="notes" id="maoTaskNotes" hidden></textarea>
+          </label>
           <fieldset class="mao-color-fieldset mao-form-wide"><legend>Couleur de repérage</legend><div class="mao-color-options">
             <label><input type="radio" name="color" value="turquoise" checked><span class="mao-color-swatch turquoise"></span><b>Turquoise</b></label>
             <label><input type="radio" name="color" value="blue"><span class="mao-color-swatch blue"></span><b>Bleu</b></label>
@@ -2944,13 +2962,45 @@ function maoTaskHTML(task) {
   const nextStatusLabel = nextStatus === "done" ? "Terminée" : nextStatus === "doing" ? "En cours" : "À faire";
   const nextStatusIcon = nextStatus === "done" ? "fa-check" : nextStatus === "doing" ? "fa-spinner" : "fa-undo";
   const undoDisabled = task.statusHistory?.length ? "" : "disabled";
+  const noteSummary = task.notes ? maoNoteSummary(task.notes) : "";
   return `<div class="mao-task-row ${task.status === "done" ? "is-done" : ""}" data-task-color="${taskColor}">
     <div class="mao-task-leading"><button class="mao-icon-btn mao-undo-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${task.id}')" ${undoDisabled}><i class="fas fa-arrow-left"></i></button><input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)"></div>
-    <div><div class="mao-task-title">${maoEscape(task.title)}</div><div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span><span class="mao-pill mao-task-color-pill">${taskColor === "turquoise" ? "Turquoise" : taskColor === "blue" ? "Bleu" : taskColor === "violet" ? "Violet" : taskColor === "amber" ? "Ambre" : "Corail"}</span>${task.dueDate ? `<span class="${maoDayDiff(task.dueDate) < 0 ? "mao-overdue-text" : ""}">Échéance : ${maoEscape(maoFormatDueDate(task.dueDate))}</span>` : ""}</div></div>
+    <div>
+      <div class="mao-task-title">${maoEscape(task.title)}</div>
+      <div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span>${task.dueDate ? `<span class="${maoDayDiff(task.dueDate) < 0 ? "mao-overdue-text" : ""}">Échéance : ${maoEscape(maoFormatDueDate(task.dueDate))}</span>` : ""}</div>
+      ${noteSummary ? `<button type="button" class="mao-task-note-preview" onclick="maoEditTask('${task.id}')" title="Modifier les notes"><i class="fas fa-note-sticky"></i> ${maoEscape(noteSummary.slice(0,90))}${noteSummary.length > 90 ? "…" : ""}</button>` : ""}
+    </div>
     <div class="mao-task-actions"><button class="mao-icon-btn mao-status-btn" title="Passer à : ${nextStatusLabel}" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${task.id}')"><i class="fas ${nextStatusIcon}"></i></button><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
   </div>`;
 }
 function maoEscape(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function maoSanitizeNotes(html) {
+  const allowed = new Set(["B", "STRONG", "I", "EM", "U", "UL", "OL", "LI", "BR", "P", "DIV"]);
+  return String(html || "")
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "")
+    .replace(/<[^>]+>/g, tag => {
+      const match = /^<\s*(\/?)\s*([a-z0-9]+)/i.exec(tag);
+      if (!match) return "";
+      const tagName = match[2].toUpperCase();
+      if (!allowed.has(tagName)) return "";
+      return match[1] ? `</${tagName.toLowerCase()}>` : `<${tagName.toLowerCase()}>`;
+    });
+}
+function maoNoteSummary(notes) {
+  return maoSanitizeNotes(notes).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+function maoSyncNotesEditor() {
+  const editor = document.getElementById("maoTaskNotesEditor");
+  const form = document.getElementById("maoTaskEditorForm");
+  if (editor && form?.elements.notes) form.elements.notes.value = maoSanitizeNotes(editor.innerHTML);
+}
+function maoFormatNotes(command) {
+  const editor = document.getElementById("maoTaskNotesEditor");
+  if (!editor) return;
+  editor.focus();
+  document.execCommand(command, false, null);
+}
 function maoSyncBodyOverflow() {
   const open = ["maoTaskModal", "maoSessionModal", "maoConfirmModal", "maoHelpModal", "maoProjectPickerModal"].some(id => {
     const modal = document.getElementById(id);
@@ -3294,8 +3344,8 @@ function maoKanbanCardHTML(task) {
   const color = colors[task.color] ? task.color : "turquoise";
   return `<article class="mao-kanban-card" draggable="true" data-task-id="${maoEscape(task.id)}" data-task-color="${color}" ondragstart="maoKanbanDragStart(event,'${maoEscape(task.id)}')" ondragend="maoKanbanDragEnd(event)">
     <div class="mao-kanban-card-title">${maoEscape(task.title)}</div>
-    <div class="mao-kanban-card-meta"><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span><span class="mao-pill">${maoEscape(colors[color])}</span>${task.dueDate ? `<span class="mao-pill">Échéance : ${maoEscape(task.dueDate)}</span>` : ""}</div>
-    <div class="mao-kanban-card-actions"><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" onclick="maoSetDailyPriority('${maoEscape(task.id)}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Changer le statut" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-arrow-right"></i></button>${task.statusHistory?.length ? `<button class="mao-icon-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-undo"></i></button>` : ""}<button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${maoEscape(task.id)}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${maoEscape(task.id)}')"><i class="fas fa-trash"></i></button></div>
+    <div class="mao-kanban-card-meta"><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span>${task.dueDate ? `<span class="mao-pill">Échéance : ${maoEscape(task.dueDate)}</span>` : ""}</div>
+    <div class="mao-kanban-card-actions"><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" onclick="maoSetDailyPriority('${maoEscape(task.id)}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Changer le statut" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-arrow-right"></i></button>${task.statusHistory?.length ? `<button class="mao-icon-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-undo"></i></button>` : ""}${task.notes ? `<button class="mao-icon-btn mao-note-indicator" title="Notes : ${maoEscape(maoNoteSummary(task.notes).slice(0,120))}" aria-label="Voir les notes" onclick="maoEditTask('${maoEscape(task.id)}')"><i class="fas fa-note-sticky"></i></button>` : ""}<button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${maoEscape(task.id)}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${maoEscape(task.id)}')"><i class="fas fa-trash"></i></button></div>
   </article>`;
 }
 function maoRenderTasks(category) {
@@ -3415,6 +3465,9 @@ function openMaoTaskForm(category, projectId, taskId) {
   form.elements.category.value = task ? task.category : (category || "Projet");
   form.elements.priority.value = task?.priority || "Normale";
   form.elements.dueDate.value = task?.dueDate || "";
+  const notesEditor = document.getElementById("maoTaskNotesEditor");
+  if (notesEditor) notesEditor.innerHTML = maoSanitizeNotes(task?.notes || "");
+  if (form.elements.notes) form.elements.notes.value = task?.notes || "";
   const color = ["turquoise","blue","violet","amber","coral"].includes(task?.color) ? task.color : "turquoise";
   const colorInput = form.querySelector(`input[name="color"][value="${color}"]`);
   if (colorInput) colorInput.checked = true;
@@ -3521,10 +3574,11 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const f = e.currentTarget;
     const taskId = f.elements.taskId.value;
+    maoSyncNotesEditor();
     const payload = {
       projectId:f.elements.project.value, title:f.elements.title.value.trim(),
       category:f.elements.category.value, priority:f.elements.priority.value,
-      dueDate:f.elements.dueDate.value, color:f.elements.color.value
+      dueDate:f.elements.dueDate.value, color:f.elements.color.value, notes:f.elements.notes.value
     };
     if (!payload.title || !payload.projectId) return;
     if (taskId) {
