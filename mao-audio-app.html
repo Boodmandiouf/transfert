@@ -1698,8 +1698,8 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-filter-toggle.is-active { background:var(--accent-color); color:#fff; border-color:var(--accent-color); }
 .mao-filter-toggle.is-active .mao-pill { background:rgba(255,255,255,.2); border-color:rgba(255,255,255,.4); color:#fff; }
 .mao-subnav { display:flex; flex-wrap:wrap; gap:7px; padding:10px; margin-bottom:18px; border:1px solid var(--border-color); background:var(--panel-bg); }
-.mao-filter-wrap { position:relative; }
-.mao-global-filters { position:absolute; top:calc(100% + 8px); right:0; z-index:1000; display:flex; flex-wrap:wrap; gap:8px; padding:12px; width:min(380px,calc(100vw - 24px)); border:1px solid var(--border-color); border-radius:6px; background:var(--panel-bg); box-shadow:0 12px 30px rgba(0,0,0,.35); animation:maoFilterIn .18s ease-out; }
+.mao-filter-wrap { position:relative; min-width:0; }
+.mao-global-filters { position:absolute; top:calc(100% + 8px); right:0; z-index:1000; display:flex; flex-wrap:wrap; gap:8px; padding:12px; width:min(380px,calc(100vw - 24px)); max-width:100%; box-sizing:border-box; border:1px solid var(--border-color); border-radius:6px; background:var(--panel-bg); box-shadow:0 12px 30px rgba(0,0,0,.35); animation:maoFilterIn .18s ease-out; }
 @keyframes maoFilterIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
 .mao-global-filters[hidden] { display:none; }
 .mao-global-filters input,.mao-global-filters select { flex:1 1 150px; min-width:0; box-sizing:border-box; padding:10px; border:1px solid var(--border-color); background:var(--input-bg); color:var(--text-primary); border-radius:3px; font:inherit; }
@@ -1759,7 +1759,9 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-list-zoom { display:none; align-items:center; gap:6px; margin:0 0 10px; }
 .mao-list-zoom-label { min-width:44px; text-align:center; color:var(--text-muted); font-size:.75rem; }
 @media(max-width:700px) {
-  .mao-list-zoom { display:flex; }
+  .mao-list-zoom { display:flex; justify-content:center; width:100%; gap:8px; }
+  .mao-list-zoom .mao-icon-btn { flex:1 1 0; min-width:0; }
+  .mao-list-zoom-label { flex:0 0 56px; }
   .mao-kanban-board,.mao-task-list { zoom:var(--mao-list-zoom,1); }
 }
 .mao-session-timer { font:700 clamp(2.4rem,9vw,4.2rem) 'Orbitron',sans-serif; color:var(--accent-color); letter-spacing:2px; text-align:center; padding:16px 8px; font-variant-numeric:tabular-nums; }
@@ -2002,7 +2004,8 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-project-line-total { align-items:center; }
 @media(max-width:650px) { .mao-focus-grid { grid-template-columns:1fr; }.mao-phase-matrix { gap:5px; }.mao-phase-cell { padding:7px 5px; }.mao-phase-cell span { font-size:.62rem; } }
 @media(max-width:650px) {
-  .mao-global-filters { right:auto; left:0; width:calc(100vw - 24px); }
+  .mao-filter-wrap.is-open { width:100%; }
+  .mao-filter-wrap.is-open .mao-global-filters { position:static; right:auto; left:auto; width:100%; max-width:100%; box-shadow:none; }
   .mao-global-filters input,.mao-global-filters select { flex:1 1 100%; }
   .mao-filter-search { flex-basis:100%; }
   .mao-global-filters .mao-action-btn { min-height:44px; }
@@ -2979,18 +2982,14 @@ function maoEmptyTaskActions(projectId) {
 function maoTaskHTML(task) {
   const priorityClass = task.priority === "Urgente" ? "urgent" : task.priority === "Haute" ? "high" : "";
   const taskColor = ["turquoise","blue","violet","amber","coral"].includes(task.color) ? task.color : "turquoise";
-  const currentStatus = task.status || "todo";
-  const nextStatus = currentStatus === "done" ? "todo" : currentStatus === "doing" ? "done" : "doing";
-  const nextStatusLabel = nextStatus === "done" ? "Terminée" : nextStatus === "doing" ? "En cours" : "À faire";
-  const nextStatusIcon = nextStatus === "done" ? "fa-check" : nextStatus === "doing" ? "fa-spinner" : "fa-undo";
   const noteSummary = task.notes ? maoNoteSummary(task.notes) : "";
   return `<div class="mao-task-row ${task.status === "done" ? "is-done" : ""}" data-task-color="${taskColor}">
-    <div class="mao-task-leading"><button class="mao-icon-btn mao-undo-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${task.id}')"><i class="fas fa-arrow-left"></i></button><input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)"></div>
+    <div class="mao-task-leading"><button class="mao-icon-btn mao-next-btn" title="Passer au statut suivant" aria-label="Passer au statut suivant" onclick="maoCycleTaskStatus('${task.id}')"><i class="fas fa-arrow-right"></i></button><input type="checkbox" aria-label="Marquer comme terminée" ${task.status === "done" ? "checked" : ""} onchange="maoToggleTask('${task.id}',this.checked)"></div>
     <div>
       <div class="mao-task-title">${maoEscape(task.title)}</div>
       <div class="mao-task-meta"><span>${maoEscape(maoProjectName(task.projectId))}</span><span class="mao-pill">${maoEscape(task.category)}</span><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span>${noteSummary ? `<span class="mao-note-indicator" title="Notes : ${maoEscape(noteSummary.slice(0,120))}" aria-label="Notes disponibles"><i class="fas fa-note-sticky"></i></span>` : ""}${task.dueDate ? `<span class="${maoDayDiff(task.dueDate) < 0 ? "mao-overdue-text" : ""}">Échéance : ${maoEscape(maoFormatDueDate(task.dueDate))}</span>` : ""}</div>
     </div>
-    <div class="mao-task-actions"><button class="mao-icon-btn mao-status-btn" title="Passer à : ${nextStatusLabel}" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${task.id}')"><i class="fas ${nextStatusIcon}"></i></button><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
+    <div class="mao-task-actions"><button class="mao-icon-btn mao-status-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${task.id}')"><i class="fas fa-arrow-left"></i></button><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" aria-label="Définir comme priorité du jour" onclick="maoSetDailyPriority('${task.id}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${task.id}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${task.id}')"><i class="fas fa-trash"></i></button></div>
   </div>`;
 }
 function maoEscape(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
@@ -3130,6 +3129,8 @@ function maoToggleFilters(force) {
   panel.hidden = !open;
   const toggle = document.getElementById("maoFilterToggle");
   if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  const wrapper = toggle?.closest?.(".mao-filter-wrap");
+  if (wrapper) wrapper.classList[open ? "add" : "remove"]("is-open");
 }
 function maoSetQuickFilter(type) {
   if (type === "urgent") {
@@ -3423,7 +3424,7 @@ function maoKanbanCardHTML(task) {
   return `<article class="mao-kanban-card" draggable="true" data-task-id="${maoEscape(task.id)}" data-task-color="${color}" ondragstart="maoKanbanDragStart(event,'${maoEscape(task.id)}')" ondragend="maoKanbanDragEnd(event)">
     <div class="mao-kanban-card-title">${maoEscape(task.title)}</div>
     <div class="mao-kanban-card-meta"><span class="mao-pill ${priorityClass}">${maoEscape(task.priority || "Normale")}</span>${task.notes ? `<span class="mao-note-indicator" title="Notes : ${maoEscape(maoNoteSummary(task.notes).slice(0,120))}" aria-label="Notes disponibles"><i class="fas fa-note-sticky"></i></span>` : ""}${task.dueDate ? `<span class="mao-pill">Échéance : ${maoEscape(task.dueDate)}</span>` : ""}</div>
-    <div class="mao-kanban-card-actions"><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" onclick="maoSetDailyPriority('${maoEscape(task.id)}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Changer le statut" aria-label="Changer le statut" onclick="maoCycleTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-arrow-right"></i></button><button class="mao-icon-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-arrow-left"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${maoEscape(task.id)}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${maoEscape(task.id)}')"><i class="fas fa-trash"></i></button></div>
+    <div class="mao-kanban-card-actions"><button class="mao-day-priority-btn ${maoGetDailyPriority()?.taskId === task.id ? "is-set" : ""}" title="Priorité du jour" onclick="maoSetDailyPriority('${maoEscape(task.id)}')"><i class="fas fa-bullseye"></i></button><button class="mao-icon-btn" title="Revenir au statut précédent" aria-label="Revenir au statut précédent" onclick="maoUndoTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-arrow-left"></i></button><button class="mao-icon-btn" title="Passer au statut suivant" aria-label="Passer au statut suivant" onclick="maoCycleTaskStatus('${maoEscape(task.id)}')"><i class="fas fa-arrow-right"></i></button><button class="mao-icon-btn" title="Modifier" onclick="maoEditTask('${maoEscape(task.id)}')"><i class="fas fa-pen"></i></button><button class="mao-icon-btn" title="Supprimer" onclick="maoDeleteTask('${maoEscape(task.id)}')"><i class="fas fa-trash"></i></button></div>
   </article>`;
 }
 function maoZoomLists(direction) {
