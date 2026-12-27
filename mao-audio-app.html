@@ -1736,7 +1736,7 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-text-btn { background:none; border:0; color:var(--accent-color); cursor:pointer; font-weight:700; font-family:inherit; }
 .mao-empty { color:var(--text-muted); font-size:.9rem; padding:12px 0; }
 .mao-task-list { display:flex; flex-direction:column; gap:8px; }
-.mao-kanban-board { display:grid; grid-template-columns:repeat(3,minmax(230px,1fr)); gap:12px; align-items:start; margin-top:12px; }
+.mao-kanban-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; align-items:start; margin-top:12px; max-width:100%; }
 .mao-kanban-column { min-width:0; background:rgba(127,127,127,.045); border:1px solid var(--border-color); border-radius:5px; padding:10px; min-height:180px; }
 .mao-kanban-column.is-over { outline:2px dashed var(--accent-color); outline-offset:2px; background:rgba(127,127,127,.1); }
 .mao-kanban-column-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 10px; font-weight:700; color:var(--text-primary); }
