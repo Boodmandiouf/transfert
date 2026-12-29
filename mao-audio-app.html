@@ -1761,6 +1761,7 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-kanban-card-title { color:var(--text-primary); font-weight:700; overflow-wrap:anywhere; margin-bottom:7px; }
 .mao-kanban-card-meta { display:flex; flex-wrap:wrap; gap:5px; color:var(--text-muted); font-size:.72rem; }
 .mao-kanban-card-actions { display:flex; justify-content:flex-end; gap:5px; margin-top:9px; }
+@media(max-width:700px) { .mao-kanban-card-actions { flex-wrap:wrap; justify-content:flex-start; } }
 .mao-kanban-card[data-task-color="turquoise"] { --task-color:#00ffcc; }
 .mao-kanban-card[data-task-color="blue"] { --task-color:#38bdf8; }
 .mao-kanban-card[data-task-color="violet"] { --task-color:#c084fc; }
@@ -3444,10 +3445,10 @@ function maoKanbanCardHTML(task) {
   </article>`;
 }
 function maoZoomLists(direction) {
-  maoListZoom = Math.min(1.3, Math.max(0.7, maoListZoom + direction * 0.1));
+  maoListZoom = Math.min(1.3, Math.max(0.35, maoListZoom + direction * 0.1));
   document.documentElement.style.setProperty("--mao-list-zoom", maoListZoom);
   document.documentElement.style.setProperty("--mao-column-width", `${82 * maoListZoom}vw`);
-  document.documentElement.style.setProperty("--mao-list-font-size", `${16 * maoListZoom}px`);
+  document.documentElement.style.setProperty("--mao-list-font-size", `${Math.max(9, 16 * maoListZoom)}px`);
   document.querySelectorAll(".mao-list-zoom-label").forEach(label => label.textContent = `${Math.round(maoListZoom * 100)}%`);
   try { localStorage.setItem("sanctuary_mao_list_zoom", String(maoListZoom)); } catch (_) {}
 }
@@ -3622,10 +3623,10 @@ function addMaoTemplate(category, templateKey) {
 }
 document.addEventListener("DOMContentLoaded", () => {
   try { if (localStorage.getItem("sanctuary_mao_theme") === "light") maoToggleTheme(true); } catch (_) {}
-  try { maoListZoom = Math.min(1.3, Math.max(0.7, Number(localStorage.getItem("sanctuary_mao_list_zoom")) || 1)); } catch (_) {}
+  try { maoListZoom = Math.min(1.3, Math.max(0.35, Number(localStorage.getItem("sanctuary_mao_list_zoom")) || 1)); } catch (_) {}
   document.documentElement.style.setProperty("--mao-list-zoom", maoListZoom);
   document.documentElement.style.setProperty("--mao-column-width", `${82 * maoListZoom}vw`);
-  document.documentElement.style.setProperty("--mao-list-font-size", `${16 * maoListZoom}px`);
+  document.documentElement.style.setProperty("--mao-list-font-size", `${Math.max(9, 16 * maoListZoom)}px`);
   document.querySelectorAll("[data-category-project]").forEach(select => select.addEventListener("change", () => {
     const id = select.value || null;
     maoState.selectedProjectId = id;
