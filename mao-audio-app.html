@@ -1702,11 +1702,12 @@ body.light-mode .tool-btn-gear-mao:hover {
 .mao-projects-menu summary { display:flex; align-items:center; gap:8px; padding:10px 12px; color:var(--text-muted); cursor:pointer; font:500 13.5px Inter,sans-serif; border-radius:8px; }
 .mao-projects-menu summary:hover { color:var(--text-primary); background:var(--card); }
 .mao-projects-menu-list { display:flex; flex-direction:column; gap:4px; padding:4px 0 4px 12px; }
+#maoProjectsMenuList { display:flex; flex-direction:column; gap:4px; }
 .mao-projects-menu-item { text-align:left; padding:8px 10px; background:transparent; border:0; color:var(--text-muted); cursor:pointer; border-radius:8px; font:inherit; }
 .mao-projects-menu-item:hover,.mao-projects-menu-item.active { color:var(--text-primary); background:var(--card); }
 .mao-projects-menu-empty { padding:8px 10px; color:var(--text-muted); font-size:.8rem; }
 .mao-center-action { grid-column:1/-1; justify-self:center; }
-.mao-project-actions { margin-top:14px; }
+.mao-project-actions { margin-top:14px; border:1px solid var(--border-color); border-radius:6px; padding:10px; background:var(--panel-bg); }
 .mao-project-actions summary { cursor:pointer; color:var(--text-primary); font-weight:700; padding:8px 0; }
 .mao-project-actions .mao-task-list { margin-top:8px; }
 .mao-kanban-card.is-done .mao-kanban-card-title { text-decoration:line-through; opacity:.55; }
@@ -2213,12 +2214,15 @@ body .page-section{padding:0 0 96px!important}
       <button class="mao-tab" data-mao-view="composition" onclick="switchMaoView('composition')"><i class="fas fa-music"></i> COMPOSITION</button>
       <button class="mao-tab" data-mao-view="mixage" onclick="switchMaoView('mixage')"><i class="fas fa-sliders-h"></i> MIXAGE</button>
       <button class="mao-tab" data-mao-view="mastering" onclick="switchMaoView('mastering')"><i class="fas fa-wave-square"></i> MASTERING</button>
-      <button class="mao-tab" data-mao-view="projects" onclick="switchMaoView('projects')"><i class="fas fa-folder-open"></i> PROJETS</button>
-      <button class="mao-tab" data-mao-view="resources" onclick="switchMaoView('resources')"><i class="fas fa-book"></i> RESSOURCES</button>
       <details class="mao-projects-menu" id="maoProjectsMenu">
-        <summary><i class="fas fa-folder-open"></i> Projets</summary>
-        <div id="maoProjectsMenuList" class="mao-projects-menu-list"></div>
+        <summary><i class="fas fa-folder-open"></i> Projet</summary>
+        <div class="mao-projects-menu-list">
+          <button type="button" class="mao-projects-menu-item" onclick="switchMaoView('projects')"><i class="fas fa-folder-open"></i> Tous les projets</button>
+          <div id="maoProjectsMenuList"></div>
+          <button type="button" class="mao-projects-menu-item" onclick="maoOpenProjectCreator()"><i class="fas fa-folder-plus"></i> Créer un projet</button>
+        </div>
       </details>
+      <button class="mao-tab" data-mao-view="resources" onclick="switchMaoView('resources')"><i class="fas fa-book"></i> RESSOURCES</button>
     </nav>
 
     <nav class="mao-mobile-nav" aria-label="Navigation mobile MAO">
